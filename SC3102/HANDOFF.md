@@ -1,24 +1,37 @@
 # SC3102 Handoff
 
-Where I am in this course, so I (or Claude) can pick up on another device. Last updated 2026-11-28.
+Where I am in this course, so I (or Claude) can pick up on another device. Last updated 2026-11-29.
 
 ## Where I am
 
 - **Final exam: Mon 30 Nov 2026, 09:00–11:00.** It has 4 compulsory questions of 25 marks each, and one double-sided A4 sheet is allowed. **It covers the whole course, including Laplace and differential equations.** The "NOT tested" note below applied only to the Part 2 term test; every past final has a Laplace question.
-- **Resume here (2026-11-28): doing the past papers. Next: 24S2, from Q1(a)**, then 25S2, then the rest as revision.
+- **Resume here (2026-11-29): all four practice papers are done (25S1, 24S1, 24S2, 25S2). Plan: redo 25S1 timed, then 23S2 timed if there's time.**
+  - **Exam plan (triage):** half a question has been taking me 30–45 min, but the budget is about 1.2 min per mark. So: read all 4 questions first and tag each part A (recipe I know), B (heavy arithmetic) or C (twist). Do A, then B, then C. Leave a part at about 2× its budget, but write its set-up lines first. Full notes are under "Exam strategy" at the end of `notes/Part2_QA_Concepts.md`.
+  - **Q3 pattern (from the 4 papers):** the off-slide "twist" part moves around: the end in 25S1, the middle in 24S2 and 25S2, none in 24S1. The last part is usually a taught recipe. **Steady state via H is in all 4 papers**, so don't skip it by position. The cheat sheet already answers every twist (P periods, DTFT → DTFS, the y″ initial-condition formula, the "not shifts").
+  - **Claude's alternative (an option, not the plan):** do 23S2 timed *instead* of a 25S1 redo, because a paper done 1–3 days ago mostly tests memory. If going this way:
+    - 23S2: skip 4(c)(i) (Direct Form I, old syllabus). It's the only past paper testing linear convolution via the DFT with zero padding (4(a)) and the modulation theorem (2(c)).
+    - Redo only the parts Claude explained: 25S1 Q3(c), 25S2 Q3(c), 24S2 Q3(a)(ii).
   - **Progress:**
     - **25S1: done** (2026-11-26/27, all of Q1–Q4).
     - **24S1: done** (2026-11-27/28). Q1(a)–(b) were done on the other device. I did Q2 to Q3(b)(i) and Q4(b) myself; Claude explained Q1(c), Q3(b)(ii), Q4(a) and Q4(c).
-    - **24S2: not started.** It's the next paper.
-    - **25S2: not started.** On 2026-11-28 Claude showed its Q1(a) by mistake; start it again from Q1(a).
-    - **23S1 and 23S2:** revision only.
+    - **24S2: done** (2026-11-28).
+    - **25S2: done** (2026-11-28).
+    - **23S2:** a timed paper if there's time after the 25S1 redo. Skip 4(c)(i).
+    - **23S1:** don't sit it. Skip 4(a) (the DTFS matrix with 1/N in analysis: the old, opposite convention). Its new pieces are worth reading: 2(a) CT graphical convolution, 2(c) the FT by convolution theorem plus the direct integral, and 4(b)(ii) the Z response to the delayed step u[n−2].
   - **2026-11-28: the histories were merged.** On 2026-11-27 the two devices split. One worked on branch `sc3102-25s1-walkthrough` (the 25S1 walkthrough and the exam-style rewrite); the other worked on `main` (24S1 Q1(a)–(b)). Both are now merged into `main`. **Work on `main`, and `git pull` before starting.**
   - **Solutions:** worked solutions for all **six** papers, plus a whole-course topic map, are in `PYP/Solutions/` (start with `00_Exam_Guide.md`). Each file has a collapsed answer key for self-marking.
   - **Rewritten 2026-11-27:** all five original files now have an **Exam answer** block in every part (question quoted, given/asked, named steps, every line shown, boxed answer, a check), followed by an **Explanation** block. No final answers changed. The new figures are in `figs/` (`*_split`, `*_slide`, `*_map`, `*_rows`, `25S2_Q4a_s_to_z`).
   - **24S2 (new 2026-11-28):**
     - **The paper:** `PYP/SC3102-24S2.pdf`, the original 4 pages. It's on NTULearn under "Past Year Exam Papers" → "SC3102: SEMESTER 2 EXAMINATION 2024-2025", attachment `CE3102-24S2.pdf`. The download button is disabled, but the professor emailed to say students may copy it. A Claude-in-Chrome agent fetched the file the viewer loads. Chrome saves to `D:\Download`, which also holds a spare copy.
     - **Solutions:** an agent wrote `PYP/Solutions/SC3102-24S2_Solutions.md` in the same format as the others. Its figures are `figs/24S2_*`, drawn by `PYP/Solutions/make_figures_24S2.py`, which also re-checks the answers. The paper is now in `00_Exam_Guide.md` too. The least certain part is **Q3(a)(ii)**, the DTFT sketch of a periodic signal. The slides never draw one, so the main answer gives impulse areas 2π·a_k and lists the other labels a marker might expect.
-  - **Final cheat sheet: BUILT 2026-11-28** (see the What's-where table). It's 2 pages, A4 landscape, in the same panel style as the Part 2 sheet. It has 21 numbered panels plus a recipes panel. The text is 6pt Calibri, every fraction is stacked, and the highlight is #ffd84d, which prints as light grey in black and white. **To do: a test print to check the 6pt is readable.** If it isn't, trim panels and enlarge the font.
+  - **Final cheat sheet: BUILT 2026-11-28** (see the What's-where table). It's 2 pages, A4 landscape, in the same panel style as the Part 2 sheet. It has 22 numbered panels plus a recipes panel. Every fraction is stacked, and the highlight is #ffd84d, which prints as light grey in black and white.
+    - **Space freed on 2026-11-28:**
+      - 3mm margins; the title bars removed;
+      - no slide refs, course name or paper codes (useful notes like "paper hint … wrong" kept, without the code);
+      - the text is now 6.1pt Calibri; the handwritten copy is 6.4pt.
+    - **New panel 22** (frequency response: s = jω / z = e^(jΩ), the z⁻¹ → e^(−jΩ) rule, DC = H(1), geometry, validity, complex division) sits at the top of side 2.
+    - Panel 11 sits under panel 3, and the recipes panel is at the end of side 2.
+    - **Printing:** print at actual size. If the printer clips the 3mm edge, use "Fit to printable area".
   - **Optional leftovers:** three figures drawn by `make_figures.py` need small fixes. The solution text is already correct in all three.
     - `23S1_Q2c_X.png`: the title says the main lobe reaches |f| = 0.5; it's actually 0.25.
     - `25S2_Q4b_y.png`: the "final value −23/24" label sits on a dashed line.
@@ -68,6 +81,21 @@ Where I am in this course, so I (or Claude) can pick up on another device. Last 
       - The geometric method is **not in the slides**. The course's way is L2 p.103–106 (the two-sample mean). Give the numbers first and use geometry as the reason.
     - **Degrees:** Laplace answers have top < bottom, Z answers have top = bottom. The reasons: 1/(s−p) vs z/(z−p); X(∞) = x[0]; the initial value theorem.
     - **The DFT:** what kn means (the number of quarter-turns for N = 4), and why analysis uses −j while synthesis uses +j.
+  - 2026-11-28/29, logged under "24S2 walkthrough", "25S2" and "Exam strategy":
+    - **24S2:**
+      - the critical points in discrete graphical convolution;
+      - the bins vs formula methods for the inverse DFT;
+      - splitting a cosine into ±Ω lines;
+      - when the delay rule needs + y[−1].
+    - **25S2:**
+      - ∫e^τ dτ = e^τ;
+      - (1 + (−1)^k) in the 8-point DFT of 2 periods;
+      - the line-spectrum indices k;
+      - DC at z = 1;
+      - complex division by the conjugate (bottom = a² + b²);
+      - z⁻¹ form → e^(−jΩ).
+    - **Theory:** what H needs (LTI only) vs the frequency response (stable) vs the pole shortcut (causal).
+    - **Exam strategy:** the Q3 pattern; the triage plan; whether 23S1/23S2 are worth doing.
   - **Final cheat sheet: built** (see above). New "put this on my cheat sheet" items go on `notes/Final_Cheat_Sheet.html`, and must be tagged **[FINAL SHEET: must include]** in the Q&A file. The Part 2 sheet and its Claude Doc are frozen.
 - **Part 2 term test (done):** 12 Nov 2026, 16:00–17:00. Closed-book and on paper, with one double-sided A4 sheet of notes allowed. **Confirmed scope (2026-11-12): discrete time only.** That's the five discrete decks (`lecture-00` to `lecture(3)`: discrete signals, DFT, DTFT, Z, and LCCDEs with Z), which means T01–T03 plus T04 Q1–2. **Laplace and differential equations are NOT tested** (`lecture(4)`, `lecture(5)`, T04 Q3–4, T05). `Cheatsheet.docx` is the Part 1 sheet only. **The answer script provides a Z-transform table** (pairs pⁿu[n], −pⁿu[−n−1], ρⁿcos/sin(Ω₀n)u[n]; properties linear/delay/x[−n]/aⁿx/x∗h; unilateral and bilateral shift rules), so the cheat sheet leaves these out and keeps only the extra pairs.
 - **Part 1 (continuous time):** done and understood. Tutorials 1–4 have worked solutions in `Tut/Part1/`.
@@ -85,7 +113,7 @@ Where I am in this course, so I (or Claude) can pick up on another device. Last 
 | `notes/Transform_Pairs.pdf` | One table of CTFT, Laplace, Z and DTFT pairs with their ROCs (2 A4 pages). The `.html` source needs internet for KaTeX, so use the PDF |
 | `notes/figs/` | Figures for the 2026-11-27 Q&A entries: overlapping convolution, the s-plane surface, the derivative rule, one rule with two h's, initial conditions, the three ways to split an output |
 | `PYP/*.pdf`, `PYP/Solutions/` | The six past finals (23S1, 23S2, 24S1, 24S2, 25S1, 25S2), with worked solutions (every part: Exam answer + Explanation), figures (`figs/`, redrawn by `make_figures.py`; the 24S2 figures by `make_figures_24S2.py`) and `00_Exam_Guide.md` (question patterns, recipes, the paper hints that are wrong) |
-| `notes/Final_Cheat_Sheet.pdf`, `notes/Final_Cheat_Sheet_Handwritten.pdf` | **The final-exam sheet** (whole course, 2 pages, print landscape, double-sided, flip on the long edge), built from `notes/Final_Cheat_Sheet.html` (plain HTML, works offline). Rebuild the PDF with headless Edge (see the standing rule below). Rebuild the handwritten copy from inside `notes/` with `python make_handwritten.py --src=Final_Cheat_Sheet.html --ink-digits "" 6.3 1.0`; it prints column bottoms, which must be ≤ about 570pt. Run with no arguments, the script still builds the Part 2 sheet |
+| `notes/Final_Cheat_Sheet.pdf`, `notes/Final_Cheat_Sheet_Handwritten.pdf` | **The final-exam sheet** (whole course, 2 pages, print landscape, double-sided, flip on the long edge), built from `notes/Final_Cheat_Sheet.html` (plain HTML, works offline). Rebuild the PDF with headless Edge (see the standing rule below). Rebuild the handwritten copy from inside `notes/` with `python make_handwritten.py --src=Final_Cheat_Sheet.html --ink-digits "" 6.4 1.0`; it prints column bottoms, which must be ≤ about 584pt (3mm margins; 6.5pt clips). Run with no arguments, the script still builds the Part 2 sheet |
 | `Cheat Sheet - Signals and Systems Concepts.pdf` | Someone else's midterm sheet from Studocu, not mine. My Part 1 sheet is `Cheatsheet.docx` |
 | `Slides/` (local, gitignored) | Part 2 lecture slides, numbered from 0. `sc3102-transform-lecture-00-…`=L0 discrete signals and systems, `lecture.pdf`=L1 DFT, `lecture(1)`=L2 DTFS/circular convolution/DTFT, `lecture(2)`=L3 Z-transform, `lecture(3)`=L4 LCCDEs with Z (its title says "Lecture 4"), `lecture(4)`=L5 Laplace, `lecture(5)`=L6 differential equations. `Introduction`, `Signals(1)`, `Systems`, `Transforms(1)` are Part 1 |
 | `Tut/Part1/Tutorial{1..4}(…).pdf` | Part 1 question sheets, with short answer keys |

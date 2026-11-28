@@ -1223,3 +1223,115 @@ The full version with rendered maths is Steps 14–16 of `Part2_Discrete_Time_Gu
   - Numbers: x = jⁿ = [1, j, −1, −j] (pure arrow k = 1). Times (−j)ⁿ = [1, −j, −1, j] gives [1, 1, 1, 1], sum 4, so X[1] = 4. With +j instead: jⁿ·jⁿ = j²ⁿ = [1, −1, 1, −1], sum 0, which wrongly says arrow 1 is absent. Full DFT = [0, 4, 0, 0]; synthesis gives ¼·4·jⁿ = jⁿ ✓.
   - The 1/N appears because the cancelled spin leaves N ones. This course puts it in synthesis.
   - The same pattern holds in every transform: **analysis has e^(−j…)** (CTFS c_k, CTFT, DTFT, DFT, DTFS) and **synthesis has e^(+j…)**. Swapping both signs would only relabel k as −k; the convention is fixed.
+
+## 24S2 walkthrough (2026-11-28)
+
+**"What are the critical points in 24S2 Q2(b) (discrete graphical convolution), and how do I present it for full marks?"** "Critical points" on a stem plot are the places that pin the plot down: where the output starts (n = 0) and ends (n = 6), the height of every non-zero stem (1, 1, 2, 1, 2, 1, 1), the peaks (2 at n = 2 and n = 4), and the zero samples just outside (n = −1 and n = 7, plus "y[n] = 0 otherwise"). Axes are labelled n (horizontal) and y[n] (vertical), with ticks at 1 and 2.
+- Presentation follows the lecture's three operations (L2 lecture(1) p.16–19): write y[n] = Σ x[m]h[n−m]; draw x[m] on an m-axis; draw h[−m] (reversed, now on m = −2, −1, 0) and say the values look the same only because h is symmetric; for each n = 0..6, draw h[n−m] lined up under x[m] and write the multiply-and-add line, e.g. n = 2: 1(1) + 2(−1) + 3(1) = 2.
+- Name the overlap cases: n < 0 none (y = 0); n = 0, 1 entering; n = 2, 3, 4 full overlap; n = 5, 6 leaving; n > 6 none (y = 0). Length 5 + 3 − 1 = 7.
+- Final answer with the time index: y[n] = {1, 1, 2, 1, 2, 1, 1} for n = 0..6, 0 otherwise. Check: Σy = 9 = (Σx)(Σh) = 9 × 1.
+- Draw stems (vertical line + dot), never a joined-up curve; the −1 of h[n−m] goes below the axis.
+
+**"24S2 Q3(a)(i) doesn't use the 'bins' method (work out e^(j2πkn/N) for each k, multiply by X[k], add). Why, and how do I choose?"** Both methods are the same synthesis equation x[n] = (1/N) Σ X[k] e^(j2πkn/N), done in a different order.
+- **Bins method** (the lecture's matrix form x = (1/N)·G·X, L1 lecture.pdf p.45–46: row n of G is [1, ω^n, ω^(2n), …] with ω = e^(j2π/N)): plug in a number for n first, then multiply and add. Gives **values**.
+- **Formula method**: keep n as a letter, pair each X[k] with its conjugate X[N−k] into a cosine and sine once, then plug in n. Gives an **equation** first, and the values come from it.
+- Same answer on 24S2: ω = e^(j60°) = 0.5 + 0.866j. n = 1 uses bins ω² = −0.5 + 0.866j and ω⁴ = −0.5 − 0.866j: (12+10j)(−0.5+0.866j) = −14.66 + 5.392j, and its partner is the conjugate −14.66 − 5.392j. Sum with 18: 18 − 29.32 = −11.32, /6 = −1.887 ✓. Here n = 3, 4, 5 reuse the bins of n = 0, 1, 2 (2n and 4n mod 6 repeat), which is the period 3.
+- **How to choose:** (1) the question says "equation representing x[n]" → formula method (bins alone only give numbers); only "find x[n]" / "the sequence" / "values" → bins are fine. (2) N = 4 → bins are 1, j, −1, −j (no decimals) → bins are fastest. N = 6 or 8 → bins have 0.866 or 0.707 decimals → formula method is less arithmetic. (3) Few non-zero X[k] (DC + one conjugate pair) → the formula is short.
+- Past papers: 24S1 Q4(c) (N = 4, "determine the sequence") → bins. 25S2 Q3(a)(i) (N = 4, "equation") → formula. 24S2 Q3(a)(i) (N = 6, "equation" + values) → formula.
+- Either way, check x[0] for free: at n = 0 every bin is 1, so x[0] = ΣX[k]/N = (18 + 12 + 12)/6 = 7.
+
+**"For 24S2 Q3(a)(ii), can I start from the single-cosine form of x[n] and split it into exponentials?"** Yes. Start from x[n] = 3 + 5.207cos(2πn/3 + 39.8°) and use Euler, cos α = (e^(jα) + e^(−jα))/2:
+- 5.207cos(2πn/3 + 39.8°) = 2.603·e^(j39.8°)·e^(j2πn/3) + 2.603·e^(−j39.8°)·e^(−j2πn/3) (half the amplitude on each; e^(a+b) = e^a·e^b splits off the phase).
+- Each e^(jΩ₀n) ↔ 2π·δ(Ω − Ω₀), repeating every 2π, and 3 ↔ 6π·δ(Ω). So the impulses have area 6π at Ω = 0, and 2π × 2.603 = 16.36 with phase +39.8° at Ω = +2π/3 and −39.8° at Ω = −2π/3. That's the same answer as the solution.
+- It's the same thing as the solution's route: 2.603∠39.8° = 2.603(0.7683 + 0.6402j) = 2.000 + 1.667j = 2 + (5/3)j = X[2]/6. Splitting the cosine just undoes the pairing done in (i).
+- Watch: half the amplitude on each line (not 5.207); the +φ goes with +Ω₀ only if the cosine is written cos(Ω₀n **+** φ) with a positive amplitude; don't forget the 2π factor or the DC impulse.
+
+**"In 24S2 Q3(b), why can x[n−1] → z⁻¹X with no + x[−1]? When do I need the + y[−1] / x[−1] term?"** (Full derivations: "Refresher: the Z time-shift rules" and "Bilateral vs unilateral transform" entries above.)
+- The extra term is a time-domain sample, y[−1] or x[−1] (a number), not X[−1]. It only exists in the **unilateral** (one-sided, sum from n = 0) transform. The bilateral rule x[n−k] ↔ z⁻ᵏX(z) (lecture(2).pdf p.50) has no extra term, because nothing sits outside a window that runs from −∞.
+- 3(b) doesn't need it, for three separate reasons: (1) step 1 finds H(z), which is defined with the system at rest (lecture(3).pdf p.23–26: "LCCDEs with zero initial conditions are LTI"). Kept terms would give Y/X = H + (2x[−1] + 0.2y[−1])/((1 − 0.2z⁻¹)X), which changes with X, so it isn't the system's own ratio. (2) It asks for the steady state of a stable system; the extra terms only add (2x[−1] + 0.2y[−1])(0.2)ⁿ, which dies. (3) The method never transforms x at all: it uses H(e^(jΩ)) at the input frequencies.
+- Hand check with 3(b)'s DC part (x = 1 always, so y[n] = 3 + 0.2y[n−1]): from y[−1] = 0: 3, 3.6, 3.72, 3.744, … From y[−1] = 10: 5, 4, 3.8, 3.76, … Both → 3.75 = H(1), the solution's DC output.
+- **Need the term only when both:** the question **gives** an initial value (e.g. "y[−1] = 2") **and** asks for the actual output y[n] for n ≥ 0. Don't need it for H, h, poles, ROC, stability or frequency response; for an output with no initial values given ("relaxed" / "at rest", e.g. 24S2 Q4(a)); for the steady state of a stable system; or for x[n−k] when the input starts at n = 0 (x[−1] = 0).
+
+## 25S2 (2026-11-28)
+
+**"25S2 Q2(b)(i): why is ∫₀ᵗ e^τ dτ = [e^τ]₀ᵗ? Shouldn't it be −(1/τ)e^(−τ)?"** No error, for two reasons:
+- **The exponent is +τ, not −τ.** From step 4: −τ − 2(t − τ) = −τ − 2t + 2τ = −2t + τ, so e^(−2t+τ) = e^(−2t)·e^(+τ), and e^(−2t) comes outside because it has no τ.
+- **The rule divides by the constant a in front of τ, never by τ itself:** ∫e^(aτ)dτ = (1/a)e^(aτ), because the chain rule gives d/dτ e^(aτ) = a·e^(aτ), and integrating undoes that ×a. Here a = +1, so 1/a = 1 and ∫e^τ dτ = e^τ. Examples: ∫e^(−τ)dτ = −e^(−τ) (a = −1); ∫e^(2τ)dτ = ½e^(2τ); ∫e^(−2τ)dτ = −½e^(−2τ).
+- Check by differentiating back: d/dτ e^τ = e^τ ✓. d/dτ[−(1/τ)e^(−τ)] = (1/τ²)e^(−τ) + (1/τ)e^(−τ) (product rule), which is not e^(−τ), so the 1/τ version is wrong (and it blows up at τ = 0).
+- Numbers: ∫₀¹ e^τ dτ = e¹ − e⁰ = 2.718 − 1 = 1.718; the midpoint estimate (width 1 × height e^0.5 = 1.649) agrees roughly.
+
+**"25S2 Q3(a)(iii): in X₈[k] = (1 + (−1)ᵏ)·Σ_{n=0}^{3} x[n]e^(−j2πkn/8), where does the 1 come from?"** From the **first half** of the 8-point sum. Call S = Σ_{n=0}^{3} x[n]e^(−j2πkn/8).
+- First half (n = 0..3) is exactly S, untouched, i.e. 1·S.
+- Second half (n = 4..7): x[n+4] = x[n] (two periods) and e^(−j2πk(n+4)/8) = e^(−j2πkn/8)·e^(−jπk) = e^(−j2πkn/8)·(−1)ᵏ, so it is (−1)ᵏ·S.
+- Add the halves: S + (−1)ᵏS = (1 + (−1)ᵏ)S, factoring out S, like 5 + 3·5 = (1 + 3)·5.
+- Numbers (x = [0.25, −0.75, −0.75, −2.75]): k = 2 → bins (−j)ⁿ, S = 0.25 + 0.75j + 0.75 − 2.75j = 1 − 2j, so X₈[2] = (1 + 1)(1 − 2j) = 2 − 4j ✓. k = 1 → (1 − 1)S = 0: the n = 4 term 0.25·e^(−jπ) = −0.25 cancels the n = 0 term 0.25, and likewise for every pair n, n + 4.
+
+**"25S2 Q3(b): what does 'list the corresponding discrete frequency indices k (horizontal axis) for the resulting line spectrum' mean?"** Translation: "after choosing N, say at which whole numbers k the spectrum's lines sit."
+- **Line spectrum** = the DTFS picture: one vertical line for each frequency in the signal, height |a_k|. **Horizontal axis** = its x-axis, labelled with whole numbers k instead of Ω. **Discrete frequency index k** = the harmonic number, i.e. which multiple of Ω₀ = 2π/N (Ω = k·Ω₀); it's the same k as the DFT bin number in X[k]. **Corresponding** = belonging to the N you just chose (another N gives other k's).
+- Method: Ω₀ = 2π/20 = π/10, then k = Ω/Ω₀ for each term. 2 → Ω = 0 → k = 0. e^(jπn/10) → k = 1. cos(πn/5) splits into ±π/5 → k = 2 and k = −2 ≡ 18 (−2 + 20). Answer: lines only at k = 0, 1, 2, 18 (or 0, 1, 2, −2 on a −10..9 axis); all other k are 0.
+- Why "corresponding": with N = 40 (also a valid period) Ω₀ = π/20 and the same terms land at k = 0, 2, 4, 36. Same frequencies, different labels.
+
+**"25S2 Q3(c): why is the DC part found with z = 1? What if the DC part were 5?"**
+- DC = a constant = frequency Ω = 0. The frequency response is H on the unit circle, z = e^(jΩ), and e^(j0) = cos 0 + j·sin 0 = 1, so DC gain = H(1).
+- Intuition: z⁻¹ means "delay by one sample", and delaying a constant changes nothing (1, 1, 1, … delayed is still 1, 1, 1, …), so every z⁻¹ acts as ×1 → z = 1.
+- Same thing straight from the equation: constant in c, constant out d, so x[n] = x[n−1] = c and y[n] = y[n−1] = d. d = −c + 0.5c + 0.1d → 0.9d = −0.5c → d = −(5/9)c, the same numbers as H(1) = (−1 + 0.5)/(1 − 0.1).
+- Run it (x = 1 from n = 0, at rest): −1, −0.6, −0.56, −0.556, −0.5556 → −5/9 ✓.
+- DC part 5: H(1) = −5/9 is the system's, so it doesn't change. Output DC = 5 × (−5/9) = −25/9 ≈ −2.778 (keep the minus: a negative H(1) flips the sign). Check: 0.9d = −0.5 × 5 = −2.5 → d = −2.778 ✓. The cosine part is unchanged, so y_ss = −25/9 + 1.581cos(πn/4 − 95.7°).
+- H(1) is always a real number (no j's survive when z = 1), so DC only ever gets scaled, possibly with a sign flip, never a phase shift in between.
+
+**"25S2 Q3(c): I multiplied H(e^(jπ/4)) top and bottom by the conjugate of the denominator and got a different |H|. Does that method work?"** Yes, it works: multiplying by D*/D* is multiplying by 1. N = −0.646447 − 0.353553j, D = 0.929289 + 0.070711j, D* = 0.929289 − 0.070711j.
+- Bottom: D·D* = a² + b² = 0.863579 + 0.005000 = 0.868579 (= |D|², not |D|).
+- Top, term by term: (−0.646447)(0.929289) = −0.600736; (−0.646447)(−0.070711j) = +0.045711j; (−0.353553j)(0.929289) = −0.328553j; (−0.353553j)(−0.070711j) = +0.025j² = −0.025. So N·D* = −0.625736 − 0.282843j.
+- H = −0.720413 − 0.325639j → |H| = √(0.518995 + 0.106041) = √0.625036 = 0.7906 ✓; angle 3rd quadrant: −180° + tan⁻¹(0.4520) = −180° + 24.32° = −155.68° ✓.
+- Slips and the wrong |H| they give: forgot to divide by 0.868579 → 0.6867; divided by |D| = 0.9320 instead of |D|² → 0.7368 (that's |N|); a² − b² in the bottom → 0.7998; j² = +1 slip on the last top term → 0.7385.
+
+**"25S2 Q3(c): why e^(−jπ/4) and not e^(+jπ/4)?"** Because the formula used is the z⁻¹ form, H = (−1 + 0.5z⁻¹)/(1 − 0.1z⁻¹), and we put z = e^(+jΩ) into it: z⁻¹ = (e^(jΩ))⁻¹ = e^(−jΩ), then Ω = π/4.
+- Where the minus starts: z⁻¹ came from the delay x[n−1]. Delaying e^(jΩn) by one sample: e^(jΩ(n−1)) = e^(jΩn)·e^(−jΩ), so a one-sample delay multiplies by e^(−jΩ) (a phase lag).
+- Positive-power form H = (−z + 0.5)/(z − 0.1) takes z = e^(+jπ/4) = 0.707107 + 0.707107j: top −0.207107 − 0.707107j (size 0.7368, angle −106.32°), bottom 0.607107 + 0.707107j (size 0.9320, angle 49.36°) → |H| = 0.7906, ∠H = −155.68°, same answer. The two forms differ by ×z/z.
+- Trap: e^(+jπ/4) put into the z⁻¹ form gives H at Ω = −π/4, the conjugate: same |H| = 0.7906 but angle +155.68°, so the phase comes out wrong (60° + 155.68° instead of 60° − 155.68°). Rule: z⁻¹ form → e^(−jΩ); z form → e^(+jΩ).
+
+**"For H to exist, must the system be LTI, causal and stable? I thought those conditions are only for the CTFT/DTFT."** Mostly right. Three separate levels:
+- **Transfer function H(s), H(z) exists:** needs **LTI** only (at rest, zero initial conditions), plus a non-empty ROC. LTI is what makes y = h ∗ x, so Y = H·X. Without it Y/X changes with the input: y = x² gives 1 → 1 but 2 → 4.
+- **Causal is not needed for H:** it only picks the ROC. (0.5)ⁿu[n] and −(0.5)ⁿu[−n−1] both give z/(z − 0.5), with ROC |z| > 0.5 vs |z| < 0.5.
+- **Stable is not needed for H:** e^t u(t) ↔ 1/(s − 1), ROC Re s > 1 (s = 2: ∫₀^∞ e^(−t)dt = 1 = 1/(2 − 1) ✓). Stability is what the **frequency response** H(jω)/H(e^(jΩ)) needs (the CTFT/DTFT of h): jω-axis / unit circle ⊂ ROC ⇔ BIBO stable. For 1/(s − 1), H(j0) = −1, but a step gives y = −1 + e^t (1.72 at t = 1, 19.1 at t = 3), so "−1" never shows up.
+- **Causal only enters the pole shortcut:** stable ⇔ poles in Re s < 0 / |z| < 1 is true only for causal systems. 0.5^|n| has poles 0.5 and 2 (ROC 0.5 < |z| < 2 contains the unit circle), Σ|h| = 2 + 1 = 3, so it's stable with a pole outside the unit circle.
+- The CTFT/DTFT of a **signal** only needs absolute integrability/summability (or periodic → impulses). LTI and causal are properties of systems, not signals.
+
+## Exam strategy (2026-11-29)
+
+**"Across my 4 papers, is the 2nd half of Q3 usually the hardest / not directly taught?"** Only partly. The part that isn't on the slides (the "twist") moves around, and the **last** part of Q3 is usually a taught recipe.
+
+| Paper (Q3 topic) | Parts (marks) | Not on the slides | Where it sits |
+|---|---|---|---|
+| 25S1 (Laplace) | (a) 6, (b) 5, (c)(i) 8, (c)(ii) 6 | (c)(i): the y″ rule is only used in the RLC example (L6 p.68), and the system is unstable with a double pole at +1. (b): the e^(j(t+3))u(t) trap | **end** (14 marks) |
+| 24S1 (Laplace) | (a) 6, (b)(i) 8, (b)(ii) 5, (c) 6 | nothing really. The slow part was (b)(ii), steady state via H(jω): taught, but there's an "angle of a sum" trap. The (c) trap is a slide formula (L5 p.75) | middle |
+| 24S2 (DFT/DTFT) | (a)(i) 9, (a)(ii) 8, (b) 8 | (a)(ii): the slides never draw the DTFT of a periodic signal (impulses of area 2πa_k) | **middle** |
+| 25S2 (DFT/DTFS) | (a)(i) 4, (a)(ii) 4, (a)(iii) 4, (b) 6, (c) 7 | (a)(iii): the 8-point DFT of 2 periods. (b): the "modifications" DTFT → DTFS | **middle** (10 marks) |
+
+- **Real pattern:** each Q3 opens with 8–12 marks of a direct recipe, has one twist worth 4–14 marks, and (in the SC3102-format papers) ends with **steady state via H(e^(jΩ))** (7–8 marks).
+- **Steady state via H is in all 4 papers:** 24S1 Q3(b)(ii) (CT), 25S1 Q4(a)(iv), 24S2 Q3(b), 25S2 Q3(c). It's the most predictable part, so don't skip it by position. It's slow because of the arithmetic, not the concept.
+- **The twists are already solved on the final sheet:**
+  - "P periods: X_NP[Pk] = P·X_N[k], others 0";
+  - the "DTFT → DTFS" line, with impulses 2πX[k]/N;
+  - the y″ initial-condition formula C = a₂y(0)s + a₂y′(0) + a₁y(0);
+  - "Not shifts: e^(j(t+3))u, cos(3t + π/4)u".
+
+  Copied from the sheet, each is a 2–4 minute answer, not a derivation.
+- **Time budget:** 120 min / 100 marks ≈ 1.2 min per mark. So a 4-mark part gets about 5 min, an 8-mark part about 10 min. Spending 30–45 min on half a question (≈ 12 marks ≈ 15 min) is 2–3× over.
+- **Triage:**
+  1. Read all four questions first and tag each part **A** (recipe I know), **B** (recipe with heavy arithmetic) or **C** (twist).
+  2. Do all the A parts, then B, then C.
+  3. Leave any part when it reaches about 2× its budget.
+  4. Before leaving a C part, write the set-up lines (the definition, N, the sheet's rule) for method marks.
+
+**"Are 23S1 and 23S2 worth doing, or should my one last paper be a redo of 25S1/25S2?"** Recommendation: do **23S2**, timed, and skip 4(c)(i).
+- **Why not a full redo:** 25S1 and 25S2 are the most relevant papers, but I did them 1–3 days ago with full explanations, so a redo mostly tests memory. It can't test timing or recognition.
+- **23S2:**
+  - Unseen, so it's a real test of the triage plan.
+  - Only 5 marks are old syllabus: 4(c)(i), Direct Form I.
+  - It tests 2 current-syllabus topics none of my 4 papers had: linear convolution via the DFT with zero padding (4(a), 7 marks; L2 p.14–80) and the modulation theorem (2(c), 8 marks).
+  - The rest is recurring topics: periodicity, singularity functions, energy, autocorrelation, L/TI test, Laplace H(s), a 4-point IDFT, and the CTFT vs Laplace essay.
+- **23S1:**
+  - 10 marks are old syllabus: 4(a), the DTFS matrix with **1/N in analysis**. That's the wrong convention for this course; skip it.
+  - Its new pieces are worth reading, not doing: 2(a) CT graphical convolution, 2(c) the FT by convolution theorem plus the direct integral, and 4(b)(ii) the Z response to a delayed step u[n−2].
+- **Spare time:** redo only the parts that needed explaining: 25S1 Q3(c), 25S2 Q3(c), 24S2 Q3(a)(ii).

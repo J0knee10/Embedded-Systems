@@ -7,7 +7,7 @@ Usage:
 Paths are relative to this folder (or absolute). --out defaults to <src>_Handwritten.html; the PDF sits next to it.
 --ink-digits draws superscript/subscript digits (² ³ …) and vulgar fractions (½ ⅓ …) in Ink Free, because
 Patrick Hand's versions are unreadable dots at small sizes. An empty font argument ("") keeps the default font.
-Final sheet: python make_handwritten.py --src=Final_Cheat_Sheet.html --ink-digits "" 6.3 1.0
+Final sheet: python make_handwritten.py --src=Final_Cheat_Sheet.html --ink-digits "" 6.4 1.0
 Prints the page count, the fonts used and each column's bottom (from the PDF text, and from the page layout,
 which also catches text clipped by the fixed-height .side boxes)."""
 import sys, os, re, json, subprocess, time, tempfile, shutil, fitz
@@ -21,6 +21,9 @@ PDF = os.path.splitext(OUT)[0] + '.pdf'
 a = pos + [None] * 3
 font = a[0] or "'Patrick Hand', 'Ink Free', 'Comic Sans MS', cursive"; size = float(a[1] or 8.9); lh = float(a[2] or 1.06)
 s = open(SRC, encoding='utf-8').read()
+_m = re.search(r'@page\s*\{[^}]*margin:\s*([\d.]+)mm', s)
+M_MM = float(_m.group(1)) if _m else 6.0          # page margin, read from the sheet's own @page rule
+M_PT = M_MM * 72 / 25.4
 link = '<style>\n' + open(os.path.join(HERE, 'fonts', 'fonts.css'), encoding='utf-8').read() + '</style>\n'
 if 'ink-digits' in flags:
     link += ("<style>@font-face { font-family: 'HW Digits'; src: local('Ink Free'), local('InkFree'); "
@@ -67,15 +70,16 @@ print_pdf(OUT, PDF)
 d = fitz.open(PDF); print('pages', len(d))
 print('fonts', sorted({f[3] for p in d for f in p.get_fonts()}))
 for pi, p in enumerate(d):
-    for c, (x0, x1) in enumerate([(0, 285), (285, 565), (565, 842)]):
+    W, H = p.rect.width, p.rect.height
+    for c, (x0, x1) in enumerate([(0, W / 3), (W / 3, 2 * W / 3), (2 * W / 3, W)]):
         bl = [b for b in p.get_text('blocks') if x0 <= b[0] < x1]
         bottom = max((b[3] for b in bl), default=0)
-        print(f'side {pi+1} col {c+1} bottom {bottom:.0f}pt', '(OVERFLOW?)' if bottom > 572 else '')
+        print(f'side {pi+1} col {c+1} bottom {bottom:.0f}pt', '(OVERFLOW?)' if bottom > H - M_PT - 2 else '')
 d.close()
 
 # Layout check: the .side boxes clip silently, so also measure every column's content. The script runs in screen
-# media, so the body is pinned to the printed content width first (A4 landscape 297 mm minus two 6 mm margins).
-JS = r'''<style>@media screen { body { width: 285mm; } }</style>
+# media, so the body is pinned to the printed content width first (A4 landscape 297 mm minus the two margins).
+JS = ('<style>@media screen { body { width: %gmm; } }</style>' % (297 - 2 * M_MM)) + r'''
 <script>window.addEventListener('load',function(){document.fonts.ready.then(function(){var o=[];
 document.querySelectorAll('.side').forEach(function(sd){var t=sd.getBoundingClientRect(),c=[];sd.querySelectorAll('.col').forEach(function(col){var b=0;
 col.querySelectorAll('*').forEach(function(e){var r=e.getBoundingClientRect();if(r.height>0&&r.bottom>b)b=r.bottom;});c.push(Math.round((b-t.top)*0.75));});
@@ -88,7 +92,7 @@ os.remove(tmp_html)
 m = re.search(r'MEASURE(.*?)END', fitz.open(tmp_pdf).metadata.get('title', '') if os.path.exists(tmp_pdf) else '')
 if m:
     for i, sd in enumerate(json.loads(m.group(1))):
-        print(f'layout side {i+1}: column bottoms ' + ', '.join(f'{c + 17}pt' + (' (CLIPPED)' if c > sd['h'] else '') for c in sd['c'])
-              + f"  (page limit {sd['h'] + 17}pt)")
+        print(f'layout side {i+1}: column bottoms ' + ', '.join(f'{c + M_PT:.0f}pt' + (' (CLIPPED)' if c > sd['h'] else '') for c in sd['c'])
+              + f"  (page limit {sd['h'] + M_PT:.0f}pt)")
 else:
     print('layout check unavailable')

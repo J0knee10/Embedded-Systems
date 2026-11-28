@@ -16,13 +16,13 @@
      bold-italic Cambria panel titles, centred Cambria Math display formulas, highlighter on key results.
      Sizes below body are in em so the handwritten copy (make_handwritten.py) scales everything.
      Fractions: <span class="fr"><span class="n">top</span><span class="d">bottom</span></span>. */
-  @page { size: A4 landscape; margin: 6mm; }
+  @page { size: A4 landscape; margin: 3mm; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #fff; }
-  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 6.0pt; line-height: 1.09; color: #000; }
-  .side { height: 197mm; overflow: hidden; }
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 6.1pt; line-height: 1.09; color: #000; }
+  .side { height: 203mm; overflow: hidden; }
   .side + .side { break-before: page; page-break-before: always; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 2mm; align-items: start; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 1.5mm; align-items: start; }
   sup, sub { font-size: 75%; line-height: 0; }
   sup { vertical-align: 0.3em; } sub { vertical-align: -0.22em; }
   sup sub, sup sup, sub sub { font-size: 100%; }
@@ -82,14 +82,14 @@
 
   /* ---- handwritten blue override ---- */
   body, .f, .f .lab, .head h1, .head span, .panel h2, .panel.qa h2, h3, th, td, table.m td, table.m td.t { font-family: 'HW Digits', 'Patrick Hand', 'Ink Free', 'Comic Sans MS', cursive; }
-  body { font-size: 6.3pt; line-height: 1.0; color: #1b3fa0; }
-  .f { font-size: 6.3pt; line-height: 1.1; }
-  .f .lab { font-size: 5.3549999999999995pt; color: #1b3fa0; }
-  .head h1 { font-size: 8.505pt; }
-  .head span { font-size: 6.3pt; }
-  .panel h2 { font-size: 7.056pt; font-style: normal; text-decoration: underline; color: #1b3fa0; }
+  body { font-size: 6.4pt; line-height: 1.0; color: #1b3fa0; }
+  .f { font-size: 6.4pt; line-height: 1.1; }
+  .f .lab { font-size: 5.44pt; color: #1b3fa0; }
+  .head h1 { font-size: 8.64pt; }
+  .head span { font-size: 6.4pt; }
+  .panel h2 { font-size: 7.168000000000001pt; font-style: normal; text-decoration: underline; color: #1b3fa0; }
   .panel.qa h2 { color: #1b3fa0; }
-  h3 { font-size: 6.3pt; }
+  h3 { font-size: 6.4pt; }
   .head { border-bottom-color: #1b3fa0; }
   .panel, .panel.qa { border-color: #1b3fa0; }
   th { border-top-color: #1b3fa0; border-bottom-color: #1b3fa0; }
@@ -105,7 +105,6 @@
 
 <!-- ======================= SIDE 1 ======================= -->
 <div class="side">
-<div class="head"><h1>SC3102 Final Cheat Sheet</h1><span>Side 1 · toolkit, signals, systems, convolution, Fourier series and transform (CT)</span></div>
 <div class="cols">
 <div class="col">
 <div class="panel">
@@ -128,7 +127,7 @@
 <ul>
   <li><b>Geometric:</b> Σ<sub>n≥0</sub>q<sup>n</sup> = <span class="fr"><span class="n">1</span><span class="d">1 − q</span></span> (|q| &lt; 1); Σ<sub>a</sub><sup>b</sup>q<sup>n</sup> = <span class="fr"><span class="n">q<sup>a</sup> − q<sup>b+1</sup></span><span class="d">1 − q</span></span>; Σ<sub>0</sub><sup>N−1</sup>q<sup>n</sup> = <span class="fr"><span class="n">1 − q<sup>N</sup></span><span class="d">1 − q</span></span> (any q ≠ 1); Σ<sub>n=0</sub><sup>N−1</sup>e<sup>j2πkn/N</sup> = N if k ≡ 0 (mod N), else 0.</li>
   <li><b>Integrals:</b> ∫e<sup>at</sup>dt = <span class="fr"><span class="n">e<sup>at</sup></span><span class="d">a</span></span>; ∫te<sup>at</sup>dt = e<sup>at</sup>(<span class="fr"><span class="n">t</span><span class="d">a</span></span> − <span class="fr"><span class="n">1</span><span class="d">a²</span></span>); ∫<sub>0</sub><sup>∞</sup>t<sup>n</sup>e<sup>−at</sup>dt = <span class="fr"><span class="n">n!</span><span class="d">a<sup>n+1</sup></span></span>; <mark>∫<sub>0</sub><sup>∞</sup>e<sup>−at</sup>cos bt dt = <span class="fr"><span class="n">a</span><span class="d">a² + b²</span></span>, ∫<sub>0</sub><sup>∞</sup>e<sup>−at</sup>sin bt dt = <span class="fr"><span class="n">b</span><span class="d">a² + b²</span></span></mark> (a &gt; 0); ∫<span class="fr"><span class="n">dx</span><span class="d">a² + x²</span></span> = <span class="fr"><span class="n">1</span><span class="d">a</span></span>tan<sup>−1</sup><span class="fr"><span class="n">x</span><span class="d">a</span></span> (all x: <span class="fr"><span class="n">π</span><span class="d">a</span></span>); ∫e<sup>−a|t|</sup>dt = <span class="fr"><span class="n">2</span><span class="d">a</span></span>; ∫u dv = uv − ∫v du; mean of cos², sin² = ½; ramp 0→a over L: ∫x² = <span class="fr"><span class="n">a²L</span><span class="d">3</span></span>.</li>
-  <li><b>sinc x = <span class="fr"><span class="n">sin πx</span><span class="d">πx</span></span></b>: sinc 0 = 1, zeros at ±1, ±2, …; ∫sinc = ∫sinc² = 1; <span class="fr"><span class="n">sin at</span><span class="d">πt</span></span> = <span class="fr"><span class="n">a</span><span class="d">π</span></span>sinc<span class="fr"><span class="n">at</span><span class="d">π</span></span>. <span class="ref">23S1/23S2 hints print <span class="fr"><span class="n">sin x</span><span class="d">x</span></span>: wrong.</span></li>
+  <li><b>sinc x = <span class="fr"><span class="n">sin πx</span><span class="d">πx</span></span></b>: sinc 0 = 1, zeros at ±1, ±2, …; ∫sinc = ∫sinc² = 1; <span class="fr"><span class="n">sin at</span><span class="d">πt</span></span> = <span class="fr"><span class="n">a</span><span class="d">π</span></span>sinc<span class="fr"><span class="n">at</span><span class="d">π</span></span>. <span class="ref">paper hints print <span class="fr"><span class="n">sin x</span><span class="d">x</span></span>: wrong.</span></li>
 </ul>
 </div>
 
@@ -159,6 +158,14 @@
   <li><b>Gate:</b> ∫<sub>−T/2</sub><sup>T/2</sup>e<sup>−j2πft</sup>dt = <span class="fr"><span class="n">e<sup>−jπfT</sup> − e<sup>jπfT</sup></span><span class="d">−j2πf</span></span> = <span class="fr"><span class="n">sin πfT</span><span class="d">πf</span></span> = <b>T sinc fT</b>.</li>
   <li><b>One-sided:</b> ∫<sub>0</sub><sup>∞</sup>e<sup>−at</sup>e<sup>−j2πft</sup>dt = [<span class="fr"><span class="n">e<sup>−(a+j2πf)t</sup></span><span class="d">−(a + j2πf)</span></span>]<sub>0</sub><sup>∞</sup> = <b><span class="fr"><span class="n">1</span><span class="d">a + j2πf</span></span></b> (a &gt; 0). e<sup>−a|t|</sup>: <span class="fr"><span class="n">1</span><span class="d">a + j2πf</span></span> + <span class="fr"><span class="n">1</span><span class="d">a − j2πf</span></span> = <span class="fr"><span class="n">2a</span><span class="d">a² + (2πf)²</span></span>.</li>
   <li>|<span class="fr"><span class="n">1</span><span class="d">a + j2πf</span></span>| = <span class="fr"><span class="n">1</span><span class="d">√(a² + (2πf)²)</span></span>, ∠ = −tan<sup>−1</sup><span class="fr"><span class="n">2πf</span><span class="d">a</span></span>. Partial fractions on an FT: p = j2πf.</li>
+</ul>
+</div>
+
+<div class="panel">
+<h2>11. Sampling and CT Frequency Response</h2>
+<ul>
+  <li>x<sub>s</sub> = xΣδ(t − nT<sub>s</sub>) ↔ f<sub>s</sub>ΣX(f − nf<sub>s</sub>). <mark>f<sub>s</sub> &gt; 2f<sub>max</sub></mark> (strict for a sine at f<sub>max</sub>; slides ≥); T<sub>s</sub> = <span class="fr"><span class="n">1</span><span class="d">f<sub>s</sub></span></span>; f and f + kf<sub>s</sub> alias (150 Hz at 250 → 100 Hz); Ω = ωT<sub>s</sub> = <span class="fr"><span class="n">2πf</span><span class="d">f<sub>s</sub></span></span>.</li>
+  <li><b>Stable LTI:</b> <mark>A cos(ω<sub>0</sub>t + θ) → A|H(jω<sub>0</sub>)|cos(ω<sub>0</sub>t + θ + ∠H(jω<sub>0</sub>))</mark>; DC c → cH(0); per term; H(jω) = H(s)|<sub>s=jω</sub>, ω in rad/s. e.g. H = <span class="fr"><span class="n">1</span><span class="d">3 + jω</span></span>: cos 4t → 0.2cos(4t − 53.1°), sin 8t → 0.117sin(8t − 69.4°).</li>
 </ul>
 </div>
 
@@ -242,7 +249,7 @@
   <tr><td class="t"><b>CTFT</b></td><td>X(f) = ∫x e<sup>−j2πft</sup>dt</td><td>x = ∫X e<sup>j2πft</sup>df = <span class="fr"><span class="n">1</span><span class="d">2π</span></span>∫X(ω)e<sup>jωt</sup>dω</td></tr>
   <tr><td class="t"><b>Laplace</b></td><td>X(s) = ∫<sub>−∞</sub><sup>∞</sup>x e<sup>−st</sup>dt; X<sub>+</sub> = ∫<sub>0<sup>−</sup></sub><sup>∞</sup>x e<sup>−st</sup>dt</td><td>x = <span class="fr"><span class="n">1</span><span class="d">2πj</span></span>∫<sub>σ−j∞</sub><sup>σ+j∞</sup>X e<sup>st</sup>ds, σ in ROC (use partial fractions)</td></tr>
   <tr><td class="t"><b>DFT</b></td><td>X[k] = Σ<sub>n=0</sub><sup>N−1</sup>x[n]e<sup>−j2πkn/N</sup></td><td>x[n] = <span class="fr"><span class="n">1</span><span class="d">N</span></span>Σ<sub>k=0</sub><sup>N−1</sup>X[k]e<sup>j2πkn/N</sup></td></tr>
-  <tr><td class="t"><b>DTFS</b></td><td colspan="2">same as DFT (N = period, valid ∀n); other books a<sub>k</sub> = <span class="fr"><span class="n">X[k]</span><span class="d">N</span></span> (23S1: c = <span class="fr"><span class="n">1</span><span class="d">N</span></span>Wx)</td></tr>
+  <tr><td class="t"><b>DTFS</b></td><td colspan="2">same as DFT (N = period, valid ∀n); other books a<sub>k</sub> = <span class="fr"><span class="n">X[k]</span><span class="d">N</span></span> (old notes: c = <span class="fr"><span class="n">1</span><span class="d">N</span></span>Wx)</td></tr>
   <tr><td class="t"><b>DTFT</b></td><td>X(Ω) = Σ<sub>n</sub>x[n]e<sup>−jΩn</sup> (2π-periodic)</td><td>x[n] = <span class="fr"><span class="n">1</span><span class="d">2π</span></span>∫<sub>2π</sub>X(Ω)e<sup>jΩn</sup>dΩ</td></tr>
   <tr><td class="t"><b>Z</b></td><td>X(z) = Σ<sub>n</sub>x[n]z<sup>−n</sup>; X<sub>+</sub> = Σ<sub>n=0</sub><sup>∞</sup>x[n]z<sup>−n</sup></td><td>x[n] = <span class="fr"><span class="n">1</span><span class="d">2πj</span></span>∮X z<sup>n−1</sup>dz = <span class="fr"><span class="n">r<sup>n</sup></span><span class="d">2π</span></span>∫<sub>2π</sub>X(re<sup>jΩ</sup>)e<sup>jΩn</sup>dΩ</td></tr>
 </table>
@@ -262,10 +269,10 @@
   <tr><td>cos 2πf<sub>0</sub>t</td><td>½[δ(f − f<sub>0</sub>) + δ(f + f<sub>0</sub>)]</td><td class="sep">sin 2πf<sub>0</sub>t</td><td><span class="fr"><span class="n">1</span><span class="d">2j</span></span>[δ(f − f<sub>0</sub>) − δ(f + f<sub>0</sub>)]</td></tr>
   <tr><td>u(t) <span class="ref">(not s = jω)</span></td><td>½δ(f) + <span class="fr"><span class="n">1</span><span class="d">j2πf</span></span></td><td class="sep">sgn t; <span class="fr"><span class="n">1</span><span class="d">πt</span></span></td><td><span class="fr"><span class="n">1</span><span class="d">jπf</span></span>; −j sgn f</td></tr>
   <tr><td>e<sup>−at</sup>u(t), a &gt; 0</td><td><span class="fr"><span class="n">1</span><span class="d">a + j2πf</span></span></td><td class="sep">e<sup>at</sup>u(−t), a &gt; 0</td><td><span class="fr"><span class="n">1</span><span class="d">a − j2πf</span></span></td></tr>
-  <tr><td>t<sup>n</sup>e<sup>−at</sup>u(t)</td><td><span class="fr"><span class="n">n!</span><span class="d">(a + j2πf)<sup>n+1</sup></span></span></td><td class="sep">e<sup>−a|t|</sup> <span class="ref">(25S1 hint: no a on top, wrong)</span></td><td><span class="fr"><span class="n">2a</span><span class="d">a² + (2πf)²</span></span></td></tr>
+  <tr><td>t<sup>n</sup>e<sup>−at</sup>u(t)</td><td><span class="fr"><span class="n">n!</span><span class="d">(a + j2πf)<sup>n+1</sup></span></span></td><td class="sep">e<sup>−a|t|</sup> <span class="ref">(paper hint has no a on top: wrong)</span></td><td><span class="fr"><span class="n">2a</span><span class="d">a² + (2πf)²</span></span></td></tr>
   <tr><td>e<sup>−at</sup>cos(2πf<sub>0</sub>t)u</td><td><span class="fr"><span class="n">a + j2πf</span><span class="d">(a + j2πf)² + (2πf<sub>0</sub>)²</span></span></td><td class="sep">e<sup>−at</sup>sin(2πf<sub>0</sub>t)u</td><td><span class="fr"><span class="n">2πf<sub>0</sub></span><span class="d">(a + j2πf)² + (2πf<sub>0</sub>)²</span></span></td></tr>
   <tr><td>Π(<span class="fr"><span class="n">t</span><span class="d">T</span></span>) (1 on |t| &lt; <span class="fr"><span class="n">T</span><span class="d">2</span></span>)</td><td><mark>T sinc fT</mark></td><td class="sep">Λ(<span class="fr"><span class="n">t</span><span class="d">T</span></span>) (base 2T)</td><td>T sinc² fT</td></tr>
-  <tr><td>sinc Wt <span class="ref">(25S1 hint Π(<span class="fr"><span class="n">f</span><span class="d">2f<sub>0</sub></span></span>) wrong)</span></td><td><span class="fr"><span class="n">1</span><span class="d">W</span></span>Π(<span class="fr"><span class="n">f</span><span class="d">W</span></span>)</td><td class="sep"><span class="fr"><span class="n">sin 2πBt</span><span class="d">πt</span></span> = 2B sinc 2Bt</td><td>Π(<span class="fr"><span class="n">f</span><span class="d">2B</span></span>) (1 for |f| &lt; B)</td></tr>
+  <tr><td>sinc Wt <span class="ref">(paper hint Π(<span class="fr"><span class="n">f</span><span class="d">2f<sub>0</sub></span></span>) wrong)</span></td><td><span class="fr"><span class="n">1</span><span class="d">W</span></span>Π(<span class="fr"><span class="n">f</span><span class="d">W</span></span>)</td><td class="sep"><span class="fr"><span class="n">sin 2πBt</span><span class="d">πt</span></span> = 2B sinc 2Bt</td><td>Π(<span class="fr"><span class="n">f</span><span class="d">2B</span></span>) (1 for |f| &lt; B)</td></tr>
   <tr><td>e<sup>−πt²</sup></td><td>e<sup>−πf²</sup></td><td class="sep"><span class="fr"><span class="n">sin Wt</span><span class="d">πt</span></span></td><td>1 for |ω| &lt; W</td></tr>
   <tr><td>AΠ(<span class="fr"><span class="n">t</span><span class="d">T</span></span>)cos 2πf<sub>c</sub>t</td><td colspan="3"><span class="fr"><span class="n">AT</span><span class="d">2</span></span>[sinc T(f − f<sub>c</sub>) + sinc T(f + f<sub>c</sub>)]; nulls f<sub>c</sub> ± <span class="fr"><span class="n">k</span><span class="d">T</span></span>, main lobe <span class="fr"><span class="n">2</span><span class="d">T</span></span></td></tr>
   <tr><td>Π(<span class="fr"><span class="n">t</span><span class="d">4</span></span>)(1 + cos πt)</td><td colspan="3">4sinc 4f + 2sinc(4f − 2) + 2sinc(4f + 2)</td></tr>
@@ -274,22 +281,22 @@
 </div>
 
 <div class="panel">
-<h2>10. CTFT Properties <span class="ref">(papers that tested them)</span></h2>
+<h2>10. CTFT Properties</h2>
 <table class="m">
   <colgroup><col style="width:19%"><col style="width:26%"><col></colgroup>
   <tr><th>Property</th><th>x(t)</th><th>X(f)</th></tr>
   <tr><td class="t">Linearity</td><td>ax + by</td><td>aX + bY</td></tr>
-  <tr><td class="t">Time shift</td><td>x(t − t<sub>0</sub>)</td><td><mark>e<sup>−j2πft<sub>0</sub></sup>X(f)</mark> <span class="ref">25S1 2c, 24S2 2c</span></td></tr>
-  <tr><td class="t">Freq. shift</td><td>e<sup>j2πf<sub>0</sub>t</sup>x(t)</td><td>X(f − f<sub>0</sub>) <span class="ref">23S2 2c</span></td></tr>
-  <tr><td class="t">Modulation</td><td>x(t)cos 2πf<sub>c</sub>t</td><td>½[X(f − f<sub>c</sub>) + X(f + f<sub>c</sub>)] <span class="ref">23S2 2c, 23S1 1b</span></td></tr>
+  <tr><td class="t">Time shift</td><td>x(t − t<sub>0</sub>)</td><td><mark>e<sup>−j2πft<sub>0</sub></sup>X(f)</mark></td></tr>
+  <tr><td class="t">Freq. shift</td><td>e<sup>j2πf<sub>0</sub>t</sup>x(t)</td><td>X(f − f<sub>0</sub>)</td></tr>
+  <tr><td class="t">Modulation</td><td>x(t)cos 2πf<sub>c</sub>t</td><td>½[X(f − f<sub>c</sub>) + X(f + f<sub>c</sub>)]</td></tr>
   <tr><td class="t">Scaling</td><td>x(at)</td><td><span class="fr"><span class="n">1</span><span class="d">|a|</span></span>X(<span class="fr"><span class="n">f</span><span class="d">a</span></span>)</td></tr>
   <tr><td class="t">Reversal; conj.</td><td>x(−t); x*(t)</td><td>X(−f); X*(−f). Real x: X(−f) = X*(f)</td></tr>
-  <tr><td class="t">Duality</td><td>X(t)</td><td>x(−f) <span class="ref">24S1 2b</span></td></tr>
+  <tr><td class="t">Duality</td><td>X(t)</td><td>x(−f)</td></tr>
   <tr><td class="t">Derivative; × t</td><td><span class="fr"><span class="n">d<sup>n</sup>x</span><span class="d">dt<sup>n</sup></span></span>; tx(t)</td><td>(j2πf)<sup>n</sup>X(f); <span class="fr"><span class="n">j</span><span class="d">2π</span></span><span class="fr"><span class="n">dX</span><span class="d">df</span></span></td></tr>
   <tr><td class="t">Integration</td><td>∫<sub>−∞</sub><sup>t</sup>x(τ)dτ</td><td><span class="fr"><span class="n">X(f)</span><span class="d">j2πf</span></span> + ½X(0)δ(f)</td></tr>
-  <tr><td class="t">Convolution</td><td>x ∗ h</td><td><mark>X·H</mark> <span class="ref">24S1 2b, 25S2 2b, 25S1 2c</span></td></tr>
-  <tr><td class="t">Product</td><td>x·h</td><td>X ∗ H; X ∗ δ(f − f<sub>0</sub>) = X(f − f<sub>0</sub>) <span class="ref">23S1 2c</span></td></tr>
-  <tr><td class="t">Parseval</td><td>∫|x|²dt</td><td>∫|X(f)|²df = <span class="fr"><span class="n">1</span><span class="d">2π</span></span>∫|X(ω)|²dω <span class="ref">23S1 1b</span></td></tr>
+  <tr><td class="t">Convolution</td><td>x ∗ h</td><td><mark>X·H</mark></td></tr>
+  <tr><td class="t">Product</td><td>x·h</td><td>X ∗ H; X ∗ δ(f − f<sub>0</sub>) = X(f − f<sub>0</sub>)</td></tr>
+  <tr><td class="t">Parseval</td><td>∫|x|²dt</td><td>∫|X(f)|²df = <span class="fr"><span class="n">1</span><span class="d">2π</span></span>∫|X(ω)|²dω</td></tr>
 </table>
 <ul>
   <li>x(t − t<sub>0</sub>) + x(t + t<sub>0</sub>) ↔ 2cos(2πft<sub>0</sub>)X(f); advance → e<sup>+j2πft<sub>0</sub></sup>. <b>Not delays:</b> cos(3t + <span class="fr"><span class="n">π</span><span class="d">4</span></span>)u(t), e<sup>j(t+3)</sup>u(t) (u not shifted): expand.</li>
@@ -303,14 +310,18 @@
 
 <!-- ======================= SIDE 2 ======================= -->
 <div class="side">
-<div class="head"><h1>SC3102 Final Cheat Sheet</h1><span>Side 2 · sampling, Laplace and ODEs, partial fractions, DFT / DTFS / DTFT, Z-transform and LCCDEs</span></div>
 <div class="cols">
 <div class="col">
 <div class="panel">
-<h2>11. Sampling and CT Frequency Response</h2>
+<h2>22. Frequency Response: How to Evaluate H</h2>
 <ul>
-  <li>x<sub>s</sub> = xΣδ(t − nT<sub>s</sub>) ↔ f<sub>s</sub>ΣX(f − nf<sub>s</sub>). <mark>f<sub>s</sub> &gt; 2f<sub>max</sub></mark> (strict for a sine at f<sub>max</sub>; slides ≥); T<sub>s</sub> = <span class="fr"><span class="n">1</span><span class="d">f<sub>s</sub></span></span>; f and f + kf<sub>s</sub> alias (150 Hz at 250 → 100 Hz); Ω = ωT<sub>s</sub> = <span class="fr"><span class="n">2πf</span><span class="d">f<sub>s</sub></span></span>.</li>
-  <li><b>Stable LTI:</b> <mark>A cos(ω<sub>0</sub>t + θ) → A|H(jω<sub>0</sub>)|cos(ω<sub>0</sub>t + θ + ∠H(jω<sub>0</sub>))</mark>; DC c → cH(0); per term; H(jω) = H(s)|<sub>s=jω</sub>, ω in rad/s. 23S1 2b: H = <span class="fr"><span class="n">1</span><span class="d">3 + jω</span></span>: cos 4t → 0.2cos(4t − 53.1°), sin 8t → 0.117sin(8t − 69.4°).</li>
+  <li><b>CT: s = jω</b> (up the jω-axis). H = <span class="fr"><span class="n">jω + a</span><span class="d">jω + b</span></span>: |H| = <span class="fr"><span class="n">√(ω² + a²)</span><span class="d">√(ω² + b²)</span></span>, ∠H = tan<sup>−1</sup><span class="fr"><span class="n">ω</span><span class="d">a</span></span> − tan<sup>−1</sup><span class="fr"><span class="n">ω</span><span class="d">b</span></span> (a, b &gt; 0). Ends: ω = 0 → <span class="fr"><span class="n">a</span><span class="d">b</span></span>; ω → ∞ → <span class="fr"><span class="n">jω</span><span class="d">jω</span></span> = 1.</li>
+  <li><b>DT: z = e<sup>jΩ</sup></b> (round the unit circle, 2π-periodic). H = <span class="fr"><span class="n">e<sup>jΩ</sup> + a</span><span class="d">e<sup>jΩ</sup> + b</span></span>. Ends: Ω = 0 (z = 1) → <span class="fr"><span class="n">1 + a</span><span class="d">1 + b</span></span>; Ω = π (z = −1, fastest) → <span class="fr"><span class="n">a − 1</span><span class="d">b − 1</span></span>.</li>
+  <li><mark><b>z<sup>−1</sup> form → put e<sup>−jΩ</sup>; z form → put e<sup>+jΩ</sup></b></mark> (both are z = e<sup>+jΩ</sup>: z<sup>−1</sup> = (e<sup>jΩ</sup>)<sup>−1</sup>; a 1-sample delay = ×e<sup>−jΩ</sup>, a lag). Mixing (e<sup>+jΩ</sup> into the z<sup>−1</sup> form) gives H at −Ω: same |H|, <b>phase sign flipped</b> ✗.</li>
+  <li><b>DC: Ω = 0 → z = 1</b> (CT: s = 0); a delay doesn't change a constant, so z<sup>−1</sup> → 1. H(1) is real: <mark>DC out = DC in × H(1)</mark>, keep the sign: 5 × (−<span class="fr"><span class="n">5</span><span class="d">9</span></span>) = −<span class="fr"><span class="n">25</span><span class="d">9</span></span>. Check: x[n] = x[n−1] = c, y[n] = y[n−1] = d, solve for d.</li>
+  <li><b>Geometry</b> (formula §21): near a zero → dip, near a pole → peak.</li>
+  <li><b>Valid only if</b> jω-axis / unit circle ⊂ ROC ⇔ (causal) stable; else H(jω) is just a number (the transient swamps it).</li>
+  <li><b>Complex ÷:</b> <span class="fr"><span class="n">|N|</span><span class="d">|D|</span></span>, ∠N − ∠D (quadrant each) <b>or</b> ×<span class="fr"><span class="n">D*</span><span class="d">D*</span></span>: bottom = a² + b² = |D|² (<b>not</b> |D|), top's last term j² = −1; then √(Re² + Im²) once.</li>
 </ul>
 </div>
 
@@ -330,7 +341,7 @@
   <tr><td>e<sup>αt</sup>cos βt·u(t)</td><td><span class="fr"><span class="n">s − α</span><span class="d">(s − α)² + β²</span></span></td><td>σ &gt; α</td><td class="sep">e<sup>αt</sup>sin βt·u(t)</td><td><span class="fr"><span class="n">β</span><span class="d">(s − α)² + β²</span></span></td><td>σ &gt; α</td></tr>
   <tr><td>re<sup>αt</sup>cos(βt + θ)u</td><td colspan="4"><span class="fr"><span class="n">r[(s − α)cos θ − β sin θ]</span><span class="d">(s − α)² + β²</span></span></td><td>σ &gt; α</td></tr>
 </table>
-<p>a may be complex (e<sup>jt</sup>u ↔ <span class="fr"><span class="n">1</span><span class="d">s − j</span></span>). <b>Not shifts:</b> e<sup>j(t+3)</sup>u = e<sup>j3</sup>e<sup>jt</sup>u ↔ <span class="fr"><span class="n">e<sup>j3</sup></span><span class="d">s − j</span></span> <span class="ref">25S1 3b</span>; 2cos(3t + <span class="fr"><span class="n">π</span><span class="d">4</span></span>)u = √2(cos 3t − sin 3t)u ↔ <span class="fr"><span class="n">√2(s − 3)</span><span class="d">s² + 9</span></span> <span class="ref">24S1 3c</span>.</p>
+<p>a may be complex (e<sup>jt</sup>u ↔ <span class="fr"><span class="n">1</span><span class="d">s − j</span></span>). <b>Not shifts:</b> e<sup>j(t+3)</sup>u = e<sup>j3</sup>e<sup>jt</sup>u ↔ <span class="fr"><span class="n">e<sup>j3</sup></span><span class="d">s − j</span></span>; 2cos(3t + <span class="fr"><span class="n">π</span><span class="d">4</span></span>)u = √2(cos 3t − sin 3t)u ↔ <span class="fr"><span class="n">√2(s − 3)</span><span class="d">s² + 9</span></span>.</p>
 </div>
 
 <div class="panel">
@@ -339,13 +350,13 @@
   <colgroup><col style="width:20%"><col></colgroup>
   <tr><td class="t">Linearity</td><td>ax + by ↔ aX + bY, ROC ⊇ R<sub>x</sub> ∩ R<sub>y</sub> (empty → no transform)</td></tr>
   <tr><td class="t">Time shift</td><td>x(t − t<sub>0</sub>) ↔ e<sup>−st<sub>0</sub></sup>X(s) (u shifted too)</td></tr>
-  <tr><td class="t">s-shift</td><td>e<sup>at</sup>x(t) ↔ X(s − a) <span class="ref">25S1 3a</span></td></tr>
+  <tr><td class="t">s-shift</td><td>e<sup>at</sup>x(t) ↔ X(s − a)</td></tr>
   <tr><td class="t">Scaling; × t</td><td>x(at) ↔ <span class="fr"><span class="n">1</span><span class="d">|a|</span></span>X(<span class="fr"><span class="n">s</span><span class="d">a</span></span>); tx(t) ↔ −<span class="fr"><span class="n">dX</span><span class="d">ds</span></span></td></tr>
-  <tr><td class="t">Derivative</td><td>bilateral x′ ↔ sX. <mark>Unilateral: x′ ↔ sX<sub>+</sub> − x(0<sup>−</sup>); x″ ↔ s²X<sub>+</sub> − sx(0<sup>−</sup>) − x′(0<sup>−</sup>)</mark> <span class="ref">23S1 3a, 25S1 3c, 25S2 4b</span></td></tr>
+  <tr><td class="t">Derivative</td><td>bilateral x′ ↔ sX. <mark>Unilateral: x′ ↔ sX<sub>+</sub> − x(0<sup>−</sup>); x″ ↔ s²X<sub>+</sub> − sx(0<sup>−</sup>) − x′(0<sup>−</sup>)</mark></td></tr>
   <tr><td class="t">Integration</td><td>∫<sub>0<sup>−</sup></sub><sup>t</sup>x(τ)dτ ↔ <span class="fr"><span class="n">X(s)</span><span class="d">s</span></span></td></tr>
   <tr><td class="t">Convolution</td><td>x ∗ h ↔ X·H, ROC ⊇ overlap</td></tr>
-  <tr><td class="t">IVT</td><td>x(0<sup>+</sup>) = lim<sub>s→∞</sub> sX(s) (X strictly proper) <span class="ref">23S1 3b</span></td></tr>
-  <tr><td class="t">FVT</td><td><mark>x(∞) = lim<sub>s→0</sub> sX(s) only if all poles of X are in σ &lt; 0, except at most one simple pole at 0</mark>. Fails: e<sup>t</sup>u, cos t·u, tu, <span class="fr"><span class="n">1</span><span class="d">s(s − 1)</span></span> <span class="ref">25S2 4b, 24S2 4b</span></td></tr>
+  <tr><td class="t">IVT</td><td>x(0<sup>+</sup>) = lim<sub>s→∞</sub> sX(s) (X strictly proper)</td></tr>
+  <tr><td class="t">FVT</td><td><mark>x(∞) = lim<sub>s→0</sub> sX(s) only if all poles of X are in σ &lt; 0, except at most one simple pole at 0</mark>. Fails: e<sup>t</sup>u, cos t·u, tu, <span class="fr"><span class="n">1</span><span class="d">s(s − 1)</span></span></td></tr>
 </table>
 </div>
 
@@ -364,12 +375,6 @@
 </ul>
 </div>
 
-<div class="panel qa">
-<h2>R. Question-type Recipes <span class="ref">(past papers)</span></h2>
-<p class="r"><b>Spectra</b> <i>23S1 1b, 24S1 1a, 25S2 1b</i>: §6 → f | |c| | ∠c → Parseval. <b>Energy/power</b> <i>all</i>: sketch → ∫|x|². <b>Periodic</b> <i>23S1 1a, 25S1 1a, 24S2 1b</i>: definition, smallest T. <b>Autocorr.</b> <i>23S2 1c, 25S1 1b</i>: §7. <b>L/TI/causal</b> <i>23S1 1c, 23S2 2a, 24S1 2a, 25S2 2a, 24S2 2a</i>: §4. <b>Convolution</b> <i>23S1 2a, 23S2 2b, 25S2 2b, 24S2 2b</i>: §5. <b>FT by properties</b> <i>23S1 2c, 23S2 2c, 25S1 2c, 24S2 2c</i>: §9 + §10, X(0) check.</p>
-<p class="r"><b>Laplace ODE / H(s)</b> <i>every Q3, 25S2 4b, 24S2 4b</i>: §14 → P-Z, ROC, stable → L<sup>−1</sup>{<span class="fr"><span class="n">H</span><span class="d">s</span></span>} → steady state → FVT check. <b>LCCDE</b> <i>every Q4</i>: §18 → h → Y = HX → recursion check. <b>4-pt IDFT</b> <i>23S2 4b, 24S1 4c, 25S1 4b, 25S2 3a, 24S2 3a</i>: §16. <b>Discuss</b> <i>23S2 3c/4a, 24S1 2b/3a/4a, 25S2 3b/4a, 24S2 4c</i>: §21, §10, §16 + sketch.</p>
-</div>
-
 </div>
 <div class="col">
 <div class="panel">
@@ -379,7 +384,7 @@
   <li><b>Z: expand <span class="fr"><span class="n">X(z)</span><span class="d">z</span></span></b> → terms c<span class="fr"><span class="n">z</span><span class="d">z − p</span></span> ↔ cp<sup>n</sup>; <span class="fr"><span class="n">c</span><span class="d">z</span></span> → cδ[n]: <span class="fr"><span class="n">H</span><span class="d">z</span></span> = <span class="fr"><span class="n">z + 0.5</span><span class="d">z(z − 0.1)</span></span> = −<span class="fr"><span class="n">5</span><span class="d">z</span></span> + <span class="fr"><span class="n">6</span><span class="d">z − 0.1</span></span> → <b>−5δ[n] + 6(0.1)<sup>n</sup>u[n]</b>.</li>
   <li><b>Distinct (cover-up):</b> <mark>A<sub>i</sub> = [(s − p<sub>i</sub>)F(s)]<sub>s=p<sub>i</sub></sub></mark>; monic first: <span class="fr"><span class="n">1</span><span class="d">2s + 1</span></span> = ½·<span class="fr"><span class="n">1</span><span class="d">s + ½</span></span>.</li>
   <li><b>Repeated (s − p)<sup>m</sup>:</b> <span class="fr"><span class="n">A<sub>1</sub></span><span class="d">s − p</span></span> + … + <span class="fr"><span class="n">A<sub>m</sub></span><span class="d">(s − p)<sup>m</sup></span></span>; A<sub>m</sub> by cover-up; A<sub>m−k</sub> = <span class="fr"><span class="n">1</span><span class="d">k!</span></span><span class="fr"><span class="n">d<sup>k</sup></span><span class="d">ds<sup>k</sup></span></span>[(s − p)<sup>m</sup>F]<sub>s=p</sub>, or plug in s = 0 / match top power: <span class="fr"><span class="n">1</span><span class="d">s(s − 1)²</span></span> = <span class="fr"><span class="n">1</span><span class="d">s</span></span> − <span class="fr"><span class="n">1</span><span class="d">s − 1</span></span> + <span class="fr"><span class="n">1</span><span class="d">(s − 1)²</span></span>.</li>
-  <li><b>Quadratic</b> <span class="fr"><span class="n">Qs + R</span><span class="d">s² + cs + d</span></span>: <mark>complete the square</mark> (s + α)² + β², α = <span class="fr"><span class="n">c</span><span class="d">2</span></span>, β² = d − α²; Qs + R = Q(s + α) + (R − Qα) → Qe<sup>−αt</sup>cos βt + <span class="fr"><span class="n">R − Qα</span><span class="d">β</span></span>e<sup>−αt</sup>sin βt. <span class="ref">T04 Q3c</span>: <span class="fr"><span class="n">5</span><span class="d">(s + 3)(s² + 2s + 2)</span></span> = <span class="fr"><span class="n">1</span><span class="d">s + 3</span></span> − <span class="fr"><span class="n">s + 1</span><span class="d">(s + 1)² + 1</span></span> + <span class="fr"><span class="n">2</span><span class="d">(s + 1)² + 1</span></span> → <b>e<sup>−3t</sup> − e<sup>−t</sup>cos t + 2e<sup>−t</sup>sin t</b>.</li>
+  <li><b>Quadratic</b> <span class="fr"><span class="n">Qs + R</span><span class="d">s² + cs + d</span></span>: <mark>complete the square</mark> (s + α)² + β², α = <span class="fr"><span class="n">c</span><span class="d">2</span></span>, β² = d − α²; Qs + R = Q(s + α) + (R − Qα) → Qe<sup>−αt</sup>cos βt + <span class="fr"><span class="n">R − Qα</span><span class="d">β</span></span>e<sup>−αt</sup>sin βt.: <span class="fr"><span class="n">5</span><span class="d">(s + 3)(s² + 2s + 2)</span></span> = <span class="fr"><span class="n">1</span><span class="d">s + 3</span></span> − <span class="fr"><span class="n">s + 1</span><span class="d">(s + 1)² + 1</span></span> + <span class="fr"><span class="n">2</span><span class="d">(s + 1)² + 1</span></span> → <b>e<sup>−3t</sup> − e<sup>−t</sup>cos t + 2e<sup>−t</sup>sin t</b>.</li>
   <li><b>Z quadratic</b> <span class="fr"><span class="n">Cz + D</span><span class="d">z² − 2ρz cos Ω<sub>0</sub> + ρ²</span></span> in <span class="fr"><span class="n">X</span><span class="d">z</span></span>: ρ² = constant, cos Ω<sub>0</sub> = −<span class="fr"><span class="n">middle</span><span class="d">2ρ</span></span> → <mark>x = ρ<sup>n</sup>[C cos Ω<sub>0</sub>n + K sin Ω<sub>0</sub>n]u[n], K = <span class="fr"><span class="n">D + Cρ cos Ω<sub>0</sub></span><span class="d">ρ sin Ω<sub>0</sub></span></span></mark>. Only z² → w = z². <span class="fr"><span class="n">z</span><span class="d">(z − p)²</span></span> ↔ np<sup>n−1</sup>u[n].</li>
   <li><b>Check:</b> test value (s = 1, z = 2) in both forms; y(0<sup>+</sup>) = lim sY.</li>
 </ul>
@@ -392,7 +397,7 @@
 </ul>
 <div class="f"><span class="lab">N = 4: X[k] = Σx[n](−j)<sup>kn</sup>, rows k = 0…3</span>[1, 1, 1, 1] · [1, −j, −1, j] · [1, −1, 1, −1] · [1, j, −1, −j]<br><span class="lab">synthesis</span>x[n] = ¼ΣX[k]j<sup>kn</sup>: same rows with j ↔ −j, then ÷4</div>
 <ul>
-  <li><b>Real x:</b> <mark>X[N−k] = X[k]*</mark>. <mark>N = 4: x[n] = ¼[X<sub>0</sub> + X<sub>2</sub>(−1)<sup>n</sup> + 2Re{X<sub>1</sub>j<sup>n</sup>}]</mark>; even N: x[n] = <span class="fr"><span class="n">1</span><span class="d">N</span></span>[X<sub>0</sub> + X<sub>N/2</sub>(−1)<sup>n</sup> + 2Σ<sub>k=1</sub><sup>N/2−1</sup>|X<sub>k</sub>|cos(<span class="fr"><span class="n">2πkn</span><span class="d">N</span></span> + ∠X<sub>k</sub>)]. 24S1: [12, 8+4j, 0, 8−4j] → [7, 1, −1, 5].</li>
+  <li><b>Real x:</b> <mark>X[N−k] = X[k]*</mark>. <mark>N = 4: x[n] = ¼[X<sub>0</sub> + X<sub>2</sub>(−1)<sup>n</sup> + 2Re{X<sub>1</sub>j<sup>n</sup>}]</mark>; even N: x[n] = <span class="fr"><span class="n">1</span><span class="d">N</span></span>[X<sub>0</sub> + X<sub>N/2</sub>(−1)<sup>n</sup> + 2Σ<sub>k=1</sub><sup>N/2−1</sup>|X<sub>k</sub>|cos(<span class="fr"><span class="n">2πkn</span><span class="d">N</span></span> + ∠X<sub>k</sub>)]. e.g. [12, 8+4j, 0, 8−4j] → [7, 1, −1, 5].</li>
   <li>X[0] = Σx; x[0] = <span class="fr"><span class="n">1</span><span class="d">N</span></span>ΣX; X<sub>N/2</sub> = Σ(−1)<sup>n</sup>x. Circular shift x[(n−m)<sub>N</sub>] ↔ e<sup>−j2πkm/N</sup>X; e<sup>j2πmn/N</sup>x ↔ X[(k−m)<sub>N</sub>]; x[(−n)<sub>N</sub>] ↔ X[(−k)<sub>N</sub>]; x* ↔ X*[(−k)<sub>N</sub>]; x ⊛ h ↔ XH; xh ↔ <span class="fr"><span class="n">1</span><span class="d">N</span></span>X ⊛ H; <b>Σ|x|² = <span class="fr"><span class="n">1</span><span class="d">N</span></span>Σ|X|²</b>. <mark>P periods: X<sub>NP</sub>[Pk] = P·X<sub>N</sub>[k], others 0</mark> (zero-pad N → 2N: even bins X<sub>N</sub>[k], odd ≠ 0).</li>
   <li><b>DTFS by inspection:</b> X[k] = N × weight of e<sup>j2πkn/N</sup>, −k → N − k: cos<span class="fr"><span class="n">2πmn</span><span class="d">N</span></span> → X[m] = X[N−m] = <span class="fr"><span class="n">N</span><span class="d">2</span></span>; sin → ∓<span class="fr"><span class="n">jN</span><span class="d">2</span></span>; C → X[0] = NC.</li>
   <li><b>Circular:</b> Σ<sub>m</sub>x[m]h[(n−m)<sub>N</sub>] = L[n] + L[n + N]; <mark>= linear iff N ≥ L<sub>x</sub> + L<sub>h</sub> − 1</mark>: pad both → DFT → × → IDFT (147 → 256); [1,2,3] ⊛<sub>3</sub> [1,1] = [4,3,5].</li>
@@ -418,7 +423,7 @@
 <h2>18. Difference Equations (LCCDE) and H(z)</h2>
 <ul>
   <li><b>H(z)</b> (zero ICs): y[n−k] → z<sup>−k</sup>Y, x[n−k] → z<sup>−k</sup>X; <mark>H = <span class="fr"><span class="n">b<sub>0</sub> + b<sub>1</sub>z<sup>−1</sup> + …</span><span class="d">1 + a<sub>1</sub>z<sup>−1</sup> + …</span></span></mark> (y-terms moved left flip sign); × z<sup>N</sup> → poles (y-side), zeros (x-side): y = x + 0.5x[n−1] + 0.1y[n−1] → <span class="fr"><span class="n">z + 0.5</span><span class="d">z − 0.1</span></span>; <span class="fr"><span class="n">z + 2</span><span class="d">z − 0.8</span></span> → y = x + 2x[n−1] + 0.8y[n−1] (Direct Form I); x[n+1] → not causal. h: ÷z (§15), check by recursion: 1, 0.6, 0.06.</li>
-  <li><b>Y = HX</b> → partial fractions on <span class="fr"><span class="n">Y</span><span class="d">z</span></span>; <mark>H poles → transient, X poles → steady state</mark> (stable, persistent input); X = A<span class="fr"><span class="n">z</span><span class="d">z − p</span></span> gives coefficient A·H(p): 25S1 y = <span class="fr"><span class="n">6</span><span class="d">11</span></span>(0.1)<sup>n</sup> + <span class="fr"><span class="n">5</span><span class="d">11</span></span>(−1)<sup>n</sup>. 3u[n−2]: solve 3u[n], then n → n − 2. Step: y[∞] = H(1).</li>
+  <li><b>Y = HX</b> → partial fractions on <span class="fr"><span class="n">Y</span><span class="d">z</span></span>; <mark>H poles → transient, X poles → steady state</mark> (stable, persistent input); X = A<span class="fr"><span class="n">z</span><span class="d">z − p</span></span> gives coefficient A·H(p): e.g. y = <span class="fr"><span class="n">6</span><span class="d">11</span></span>(0.1)<sup>n</sup> + <span class="fr"><span class="n">5</span><span class="d">11</span></span>(−1)<sup>n</sup>. 3u[n−2]: solve 3u[n], then n → n − 2. Step: y[∞] = H(1).</li>
   <li><b>ICs:</b> A(z<sup>−1</sup>)Y<sub>+</sub> = BX<sub>+</sub> + IC terms → zero-input = <span class="fr"><span class="n">IC terms</span><span class="d">A</span></span>, zero-state = HX<sub>+</sub>; y − ½y[n−1] = u, y[−1] = 1 → y = 2 − (½)<sup>n+1</sup>. No transient ⇔ y[−1], y[−2] = y<sub>ss</sub> values.</li>
   <li><b>Steady state:</b> <mark>A cos(Ω<sub>0</sub>n + θ) → A|H(e<sup>jΩ<sub>0</sub></sup>)|cos(Ω<sub>0</sub>n + θ + ∠H)</mark>; DC: H(1); (−1)<sup>n</sup>: H(−1).</li>
   <li><b>FIR</b> (no y[n−k]): h = coefficients, poles at 0, stable; <b>IIR</b>: stable iff all |p| &lt; 1.</li>
@@ -453,14 +458,14 @@
 <table class="m">
   <colgroup><col style="width:22%"><col></colgroup>
   <tr><td class="t">Linearity</td><td>ax + by ↔ aX + bY, ROC ⊇ R<sub>x</sub> ∩ R<sub>y</sub></td></tr>
-  <tr><td class="t">Delay (bilateral)</td><td><mark>x[n − k] ↔ z<sup>−k</sup>X(z)</mark> (ROC same, except 0 or ∞) <span class="ref">23S1 4b</span></td></tr>
+  <tr><td class="t">Delay (bilateral)</td><td><mark>x[n − k] ↔ z<sup>−k</sup>X(z)</mark> (ROC same, except 0 or ∞)</td></tr>
   <tr><td class="t">Unilateral delay</td><td><mark>x[n−1] ↔ z<sup>−1</sup>X<sub>+</sub> + x[−1]; x[n−2] ↔ z<sup>−2</sup>X<sub>+</sub> + z<sup>−1</sup>x[−1] + x[−2]</mark></td></tr>
   <tr><td class="t">Advance; weighting</td><td>x[n+1] ↔ zX<sub>+</sub> − zx[0] (unilateral); a<sup>n</sup>x[n] ↔ X(<span class="fr"><span class="n">z</span><span class="d">a</span></span>), ROC |a|R<sub>x</sub></td></tr>
   <tr><td class="t">Reversal; × n</td><td>x[−n] ↔ X(<span class="fr"><span class="n">1</span><span class="d">z</span></span>), ROC <span class="fr"><span class="n">1</span><span class="d">r<sub>2</sub></span></span> &lt; |z| &lt; <span class="fr"><span class="n">1</span><span class="d">r<sub>1</sub></span></span>; nx[n] ↔ −z<span class="fr"><span class="n">dX</span><span class="d">dz</span></span>; x* ↔ X*(z*)</td></tr>
   <tr><td class="t">Convolution</td><td>x ∗ h ↔ X·H, ROC ⊇ overlap</td></tr>
   <tr><td class="t">Accumulate; diff.</td><td>Σ<sub>k≤n</sub>x[k] ↔ X·<span class="fr"><span class="n">z</span><span class="d">z − 1</span></span>; x[n] − x[n−1] ↔ (1 − z<sup>−1</sup>)X</td></tr>
   <tr><td class="t">Sums; IVT</td><td>Σx[n] = X(1) (|z| = 1 in ROC; DC gain H(1)); x[0] = lim<sub>z→∞</sub>X(z) (causal)</td></tr>
-  <tr><td class="t">FVT</td><td><mark>y[∞] = lim<sub>z→1</sub>(1 − z<sup>−1</sup>)Y<sub>+</sub> = lim<sub>z→1</sub>(z − 1)Y<sub>+</sub></mark>, only if all poles inside |z| = 1 except at most one simple pole at 1; fails: 2<sup>n</sup>u, (−1)<sup>n</sup>u, (n+1)u <span class="ref">24S1 4b, 24S2 4a</span></td></tr>
+  <tr><td class="t">FVT</td><td><mark>y[∞] = lim<sub>z→1</sub>(1 − z<sup>−1</sup>)Y<sub>+</sub> = lim<sub>z→1</sub>(z − 1)Y<sub>+</sub></mark>, only if all poles inside |z| = 1 except at most one simple pole at 1; fails: 2<sup>n</sup>u, (−1)<sup>n</sup>u, (n+1)u</td></tr>
 </table>
 <ul>
   <li><b>Inverse Z:</b> table; partial fractions on <span class="fr"><span class="n">X</span><span class="d">z</span></span> (§15); long division in z<sup>−1</sup> (right-sided) or z (left-sided), x[n] = coefficient of z<sup>−n</sup>: <span class="fr"><span class="n">1 + z<sup>−1</sup></span><span class="d">1 − ½z<sup>−1</sup></span></span> = 1 + 1.5z<sup>−1</sup> + 0.75z<sup>−2</sup> + …</li>
@@ -480,9 +485,15 @@
 <ul>
   <li><b>z = e<sup>sT</sup></b> (T = 1): σ &lt; 0 ↔ |z| &lt; 1, axis ↔ circle; Ω = ωT; pole p → e<sup>pT</sup>; ω + <span class="fr"><span class="n">2π</span><span class="d">T</span></span> → same z; <span class="fr"><span class="n">1 − z<sup>−1</sup></span><span class="d">T</span></span> ≈ s. <mark>Same formula in s and z ≠ same system</mark> (poles near z = −1: high-pass; in s: low-pass); <span class="fr"><span class="n">s + a</span><span class="d">s + b</span></span> stable ⇔ b &gt; 0, <span class="fr"><span class="n">z + a</span><span class="d">z + b</span></span> ⇔ |b| &lt; 1.</li>
   <li><b>Roles:</b> zeros block/shape, no effect on ROC/stability; poles = modes, ROC edges, stability. |H| = K<span class="fr"><span class="n">Π dist to zeros</span><span class="d">Π dist to poles</span></span>, ∠H = Σ∠zeros − Σ∠poles. Valid only if axis/circle ⊂ ROC (<span class="fr"><span class="n">s + 2</span><span class="d">s − 1</span></span>, step → −2 + 3e<sup>t</sup>).</li>
-  <li><b>DTFT → DTFS</b> <span class="ref">25S2 3b</span>: periodic, N = LCM → Ω<sub>k</sub> = <span class="fr"><span class="n">2πk</span><span class="d">N</span></span> → finite sums (<span class="fr"><span class="n">1</span><span class="d">N</span></span> for <span class="fr"><span class="n">1</span><span class="d">2π</span></span>) → impulses <span class="fr"><span class="n">2πX[k]</span><span class="d">N</span></span> → lines X[k]; k = <span class="fr"><span class="n">NΩ</span><span class="d">2π</span></span>.</li>
+  <li><b>DTFT → DTFS</b>: periodic, N = LCM → Ω<sub>k</sub> = <span class="fr"><span class="n">2πk</span><span class="d">N</span></span> → finite sums (<span class="fr"><span class="n">1</span><span class="d">N</span></span> for <span class="fr"><span class="n">1</span><span class="d">2π</span></span>) → impulses <span class="fr"><span class="n">2πX[k]</span><span class="d">N</span></span> → lines X[k]; k = <span class="fr"><span class="n">NΩ</span><span class="d">2π</span></span>.</li>
   <li><b>CTFT vs Laplace:</b> integrals → Laplace = CTFT of xe<sup>−σt</sup> → growth OK (e<sup>2t</sup>u: <span class="fr"><span class="n">1</span><span class="d">s − 2</span></span>, no CTFT) → causal ROC right of rightmost pole → CTFT = X(jω) iff axis ⊂ ROC → LHP decays, RHP grows → ICs → Z twin.</li>
 </ul>
+</div>
+
+<div class="panel qa">
+<h2>R. Question-type Recipes</h2>
+<p class="r"><b>Spectra</b>: §6 → f | |c| | ∠c → Parseval. <b>Energy/power</b>: sketch → ∫|x|². <b>Periodic</b>: definition, smallest T. <b>Autocorr.</b>: §7. <b>L/TI/causal</b>: §4. <b>Convolution</b>: §5. <b>FT by properties</b>: §9 + §10, X(0) check.</p>
+<p class="r"><b>Laplace ODE / H(s)</b>: §14 → P-Z, ROC, stable → L<sup>−1</sup>{<span class="fr"><span class="n">H</span><span class="d">s</span></span>} → steady state → FVT check. <b>LCCDE</b>: §18 → h → Y = HX → recursion check. <b>4-pt IDFT</b>: §16. <b>Discuss</b>: §21, §10, §16 + sketch.</p>
 </div>
 
 </div>
