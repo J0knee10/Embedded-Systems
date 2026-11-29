@@ -1335,3 +1335,107 @@ The full version with rendered maths is Steps 14–16 of `Part2_Discrete_Time_Gu
   - 10 marks are old syllabus: 4(a), the DTFS matrix with **1/N in analysis**. That's the wrong convention for this course; skip it.
   - Its new pieces are worth reading, not doing: 2(a) CT graphical convolution, 2(c) the FT by convolution theorem plus the direct integral, and 4(b)(ii) the Z response to a delayed step u[n−2].
 - **Spare time:** redo only the parts that needed explaining: 25S1 Q3(c), 25S2 Q3(c), 24S2 Q3(a)(ii).
+
+**"On an ROC sketch, what are the x and y axes? Is the y-axis jω?"** For Laplace, yes. The z-plane is different.
+- **s-plane (Laplace), s = σ + jω:**
+  - **Horizontal axis σ = Re(s):** the fade or growth rate.
+  - **Vertical axis jω = Im(s):** the frequency in rad/s.
+  - The ROC depends only on σ, because |e^(−st)| = e^(−σt) and the jω part only spins. So the boundaries are **vertical lines** through the poles' σ values, and the ROC is a half-plane or a vertical strip.
+  - Example: (s − 0.5)/(s + 1), causal. ○ at 0.5, × at −1, a dashed vertical line at σ = −1, shading to the right. The ROC contains the jω-axis, so the system is stable.
+  - The complex poles −2 ± j3 plot at (σ, ω) = (−2, 3) and (−2, −3).
+- **z-plane (Z), z = re^(jΩ):**
+  - The axes are **Re(z) and Im(z)**. Neither axis is a frequency.
+  - Frequency Ω is the **angle** around the unit circle; r = |z| is the fade.
+  - The ROC depends only on r, so the boundaries are **circles** through the poles, and the ROC is the outside of a circle, the inside of one, or a ring.
+  - Always draw the dashed unit circle |z| = 1.
+  - Example: (z + 1)/(z − 0.5), causal. ○ at −1, × at 0.5, a dashed circle of radius 0.5, shading outside it. The ROC contains the unit circle, so the system is stable.
+- **Same idea in both planes:** the frequency response lives on the jω-axis (σ = 0) in the s-plane and on the unit circle (r = 1) in the z-plane.
+- **Traps:**
+  - labelling the z-plane axes σ/jω or Ω;
+  - drawing straight-line boundaries in the z-plane, or circles in the s-plane;
+  - shading the side that contains the poles.
+
+**"If H has one (simple) pole on the unit circle / on Re(s) = 0, can the system still be stable?"** **No.** Any pole of H on the jω-axis or the unit circle, even one simple pole, makes the system **not BIBO stable**.
+- **ROC reason:** stable ⇔ the whole jω-axis / unit circle is inside the ROC. An ROC never contains a pole, so a pole on the axis or circle puts the axis/circle on the ROC's **edge**, not inside it. Causal 1/s has ROC Re(s) > 0; the axis σ = 0 is its boundary.
+- **Definition reason:** BIBO needs ∫|h|dt < ∞ (or Σ|h[n]| < ∞), and a bounded input fed at the pole's frequency grows (resonance):
+  - integrator 1/s: h = u(t), ∫₀^∞ 1 dt = ∞; a step in gives y = t (10 at t = 10, 100 at t = 100);
+  - accumulator z/(z − 1), i.e. y[n] = x[n] + y[n−1]: h = u[n]; u[n] in gives Y = z²/(z − 1)², y = (n + 1): 1, 2, 3, …;
+  - z/(z + 1): h = (−1)ⁿu[n]; (−1)ⁿu[n] in (bounded, ±1) gives (n + 1)(−1)ⁿ;
+  - 1/(s² + 4) (poles ±j2): h = ½ sin 2t·u(t) is bounded but not integrable; cos 2t in gives Y = s/(s² + 4)², y = (t/4) sin 2t.
+- **Name:** a simple pole on the boundary gives an h that neither decays nor grows. Control books call this "marginally stable", but in this course's BIBO sense it is **unstable**. Write "not BIBO stable (marginally stable: h bounded but not absolutely integrable/summable)". A **repeated** pole on the boundary makes h grow (t·u(t), (n + 1)u[n]): unstable in every sense.
+- **Where "at most one simple pole" comes from:** the **final value theorem pole check** (L6 p.53–54, L4 p.69–70). It applies to the **output Y**, not to H, and only at s = 0 / z = 1, not anywhere else on the axis/circle (cos t·u and (−1)ⁿu fail).
+  - 24S2 Q4(a): H = z/(z − ½) (stable) with a step in gives Y = z²/((z − 1)(z − ½)). The simple pole at 1 comes from the input, so the FVT works: z/(z − ½) at z = 1 → 2.
+  - Same step into the accumulator: Y = z²/(z − 1)², a double pole at 1, so the FVT fails (y = n + 1).
+  - 25S2 Q4(b): the integrator H = 1/(3s) is not BIBO stable, yet the FVT worked because that input (¼e^(−2t)) decays, so Y has only a simple pole at 0. Stability is about **every** bounded input; the FVT is about one particular output.
+- **Check after cancellation:** a pole cancelled by an equal zero doesn't count, e.g. s/(s(s + 1)) = 1/(s + 1) is stable.
+
+**"25S1 Q4(a)(iv): I wrote cos(πn) = (−1)ⁿ, Z-transformed it, multiplied by H(z), did partial fractions and inverted. Is that allowed?"** Yes. It's the solution's "full (zero-state) response" method. Use **inverse Z** (z/(z − p) ↔ pⁿu[n]), not inverse Laplace.
+- **Steps:**
+  1. X = z/(z + 1), |z| > 1.
+  2. Y = H·X = (z + 0.5)z/((z − 0.1)(z + 1)).
+  3. Partial fractions on Y/z: A = 0.6/1.1 = 6/11 at z = 0.1, and B = −0.5/−1.1 = 5/11 at z = −1.
+  4. Invert: y[n] = [(6/11)(0.1)ⁿ + (5/11)(−1)ⁿ]u[n]. Check: y[0] = 1 and y[1] = −0.4 ✓.
+- **Finish it:** label the parts. (6/11)(0.1)ⁿ is the **transient**: the system's pole, dying out. (5/11)(−1)ⁿ is the **steady state**: the input's pole. If the question says "steady state", box (5/11)(−1)ⁿ. Here "state response" is ambiguous, so the full y[n] covers both readings.
+- **Same answer by construction:** the cover-up for B sets z = −1 in (z + 0.5)/(z − 0.1), which **is** H(−1) = H(e^(jπ)). An input pⁿ always gives the steady-state coefficient H(p).
+- **It's a pole on the unit circle, but no contradiction** with the stability rule: −1 is a pole of **Y** that comes from the input, not a pole of H. H's only pole is 0.1, so the system is stable.
+- **When the Z route stops being worth it:** it's easy only when the cosine is a real exponential, which happens only for Ω₀ = 0 (1ⁿ) and Ω₀ = π ((−1)ⁿ). For cos(πn/5 + π/3) the poles are e^(±jπ/5), so you need the phase-shifted cos pair and complex partial fractions. That's slow, so use H(e^(jΩ₀)) as in 24S2 Q3(b) and 25S2 Q3(c). Also the steady-state-only formula needs no u[n] and no initial conditions.
+
+**"25S1 Q4(a)(v): I wrote z + 0.5 = (z − 0.1) + 0.6, split H into 1 + 0.6/(z − 0.1) and inverted. Is that OK?"** Yes. It's long division, the course's fix for equal powers top and bottom. The one place it goes wrong is the last term.
+- **0.6/(z − 0.1) has no z on top,** so z/(z − p) ↔ pⁿu[n] doesn't apply directly. Pull out a z⁻¹: 0.6/(z − 0.1) = 0.6·z⁻¹·z/(z − 0.1). z⁻¹ is a one-sample delay, so this inverts to 0.6(0.1)^(n−1)u[n−1].
+- **Answer:** h[n] = δ[n] + 0.6(0.1)^(n−1)u[n−1], giving h[0] = 1 (u[−1] = 0), h[1] = 0.6, h[2] = 0.06, h[3] = 0.006.
+- **Same as the solution's −5δ[n] + 6(0.1)ⁿu[n]:** for n ≥ 1, 0.6(0.1)^(n−1) = (0.6/0.1)(0.1)ⁿ = 6(0.1)ⁿ; at n = 0 both give 1 (−5 + 6 = 1).
+- **Why the delay (power series):** 0.6/(z − 0.1) = 0.6z⁻¹/(1 − 0.1z⁻¹) = 0.6z⁻¹(1 + 0.1z⁻¹ + 0.01z⁻² + …) = 0.6z⁻¹ + 0.06z⁻² + 0.006z⁻³ + …. The coefficient of z⁻ⁿ is h[n], so nothing lands at n = 0.
+- **Trap:** reading 0.6/(z − 0.1) as 0.6(0.1)ⁿu[n] gives h[0] = 1 + 0.6 = 1.6 and h[1] = 0.06, one sample too early. The recursion check (h[0] = 1, h[1] = 0.5 + 0.1 = 0.6) catches it.
+
+**"For convolution, are there limits on the integral?"** The definition is always −∞ to ∞: y(t) = ∫ x(τ)h(t − τ)dτ (DT: y[n] = Σₘ x[m]h[n − m]). In practice the limits shrink to the **overlap**, where both factors are non-zero, and they usually depend on t.
+- **Recipe:**
+  1. Write each factor's "on" condition as an inequality **in τ** (the u's tell you).
+  2. Lower limit = the larger of the two starts; upper limit = the smaller of the two ends.
+  3. If lower ≥ upper there's no overlap, so y = 0.
+  4. Each different (lower, upper) pair gives one case of t.
+- **Both causal (25S2 Q2(b)):** x = e^(−t)u(t), h = e^(−2t)u(t).
+  - u(τ) needs τ ≥ 0 and u(t − τ) needs τ ≤ t, so the limits are 0 to t, and y = 0 for t < 0.
+  - y = ∫₀ᵗ e^(−τ)e^(−2(t−τ))dτ = e^(−2t)∫₀ᵗ e^τ dτ = e^(−2t)(e^t − 1) = (e^(−t) − e^(−2t))u(t).
+  - Area check: 1 × ½ = ½ ✓.
+- **Finite pulse (23S2 Q2(b)(ii)):** h = t·u(t), x = u(t − 2) − u(t − 4).
+  - x(τ) is on for 2 ≤ τ < 4, and h(t − τ) = (t − τ)u(t − τ) is on for τ ≤ t. So the limits are 2 to min(t, 4).
+  - t < 2: y = 0.
+  - 2 ≤ t < 4: ∫₂ᵗ(t − τ)dτ = (t − 2)²/2.
+  - t ≥ 4: ∫₂⁴(t − τ)dτ = (4t − 8) − (2t − 2) = 2t − 6.
+  - Continuity at t = 4: 2 = 2 ✓.
+- **DT (24S2 Q2(b)):** x on m = 0..4, h on 0..2, so the sum runs from m = max(0, n − 2) to min(n, 4), and y ≠ 0 only for 0 ≤ n ≤ 6. Example: n = 3 sums m = 1..3: 2(1) + 3(−1) + 2(1) = 1.
+- **No limits needed:** with δ (sifting: x ∗ δ(t − t₀) = x(t − t₀)), or by transform (Y = XH).
+- **Traps:**
+  - fixed limits 0 to ∞ when u(t − τ) cuts the integral off at t;
+  - forgetting the y = 0 case or the u(t) on the answer;
+  - limits written in t instead of τ;
+  - only flipping half the argument (h(t − τ), not h(τ − t)).
+
+**"The sheet has the CT cosine-into-stable-LTI rule (panel 11). What's the DT version?"** It's already on the sheet: panel 18, the "Steady state:" bullet; panel 22 shows how to evaluate H(e^(jΩ)). Handwritten line to put next to panel 11:
+- **Stable LTI (DT):** A cos(Ω₀n + θ) → A|H(e^(jΩ₀))| cos(Ω₀n + θ + ∠H(e^(jΩ₀))).
+  - DC c → c·H(1); (−1)ⁿ → H(−1)(−1)ⁿ; do each term separately.
+  - H(e^(jΩ)) = H(z) at z = e^(jΩ) (z⁻¹ → e^(−jΩ)); Ω is in rad/sample.
+  - Stable ⇔ |p| < 1.
+- **Example (24S2 Q3(b)):** H = (1 + 2z⁻¹)/(1 − 0.2z⁻¹), x = 1 + 2cos(πn/5 + 60°).
+  - H(1) = 3/0.8 = 3.75.
+  - H(e^(jπ/5)) = (2.618 − 1.176j)/(0.838 + 0.118j) = 3.391∠−32.2°.
+  - y_ss = 3.75 + 6.781cos(πn/5 + 27.8°).
+- **CT → DT swaps:**
+  - s = jω → z = e^(jΩ);
+  - DC s = 0 → z = 1;
+  - ω (rad/s, any size) → Ω (rad/sample, 2π-periodic, fastest Ω = π at z = −1);
+  - Re p < 0 → |p| < 1.
+- **(Correction: the user wanted the CT version to write next to panel 18.)** It's on the sheet in panel 11 ("Stable LTI:").
+  - **Rule:** A cos(ω₀t + θ) → A|H(jω₀)| cos(ω₀t + θ + ∠H(jω₀)); sin stays sin.
+  - DC c → c·H(0); do each term separately; H(jω) = H(s) at s = jω; ω is in rad/s; stable ⇔ Re p < 0.
+  - **Example (23S1 Q3(b)(iii)):** H = (s − 0.5)/(s + 1), x = 2u(t) + 3cos 2t.
+    - H(0) = −0.5, so the DC part is 2 × (−0.5) = −1.
+    - H(j2) = (−0.5 + 2j)/(1 + 2j). |H| = 2.062/2.236 = 0.922. ∠H = (180° − 75.96°) − 63.43° = 40.6°; the top is in Q2.
+    - y_ss = −1 + 2.766cos(2t + 40.6°).
+- **Example with x = cos(2π·100t + π/2):** take the stable low-pass H(s) = 200π/(s + 200π), pole at −628.3, corner at 100 Hz.
+  - ω₀ = 2π·100 = 200π = 628.3 rad/s. **Put ω into H, not f = 100.**
+  - H(j200π) = 200π/(200π + j200π) = 1/(1 + j). |H| = 1/√2 = 0.7071; ∠H = 0 − 45° = −π/4.
+  - y_ss = 0.7071cos(200πt + π/2 − π/4) = **0.7071cos(200πt + π/4)**: still 100 Hz.
+  - The same answer in sin form: x = −sin(200πt), so y = −0.7071sin(200πt − π/4).
+  - **Trap:** s = j100 (using f) gives |H| = 628.3/√(628.3² + 100²) = 0.988 and ∠H = −9.0° ✗.
+  - Add phases in one unit: π/2 − π/4 = π/4, or 90° − 45° = 45°.
